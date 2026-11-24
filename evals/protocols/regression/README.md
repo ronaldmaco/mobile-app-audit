@@ -33,7 +33,10 @@ A case is eligible when all of these hold:
   merged fix.
 - The fix comes with, or allows, a test that fails before it and passes after it, runnable offline in the
   sandbox (Gradle JVM tests, `swift test` or `xcodebuild test` on a simulator, `flutter test`, `jest`).
-- The repository at the commit before the fix builds offline with a recorded dependency cache.
+- The modules the fix touches, at the commit before the fix, build and run their tests offline with a recorded
+  dependency cache. The whole app does not have to build: some open-source apps pull one dependency from a
+  registry that needs a login. Changed on 2026-11-23, before any run, after one case hit this; each case
+  records whether the whole app builds offline, and the same limit applies with and without the skill.
 
 Sources, in this order:
 1. **Open-source mobile apps** under an OSI licence: closed issues labelled as a bug with a linked fix
@@ -137,5 +140,5 @@ apart. Promised in a public reply to the person who suggested it.
 | Freeze commit | `513e115` (2026-11-19; last change to `skills/` in `e4d20ff`) |
 | Hashes of hidden files | not set |
 | Selection | done 2026-11-19 (queries and candidate lists kept private until the hashes are set) |
-| Case checks (offline build, fails before / passes after) | done 2026-11-23: 13 checked, 12 kept, 1 dropped (dependencies no longer resolvable; replaced by the next reserve). 5 kept cases use the fix's own test; 7 need a behaviour test written before the hashes, because the fix's test only fails before the fix by not compiling |
+| Case checks (offline build, fails before / passes after) | done 2026-11-23: 12 cases ready, each with a hidden test that fails before and passes after (3 runs each side, offline). 6 use the fix's own test; 6 use a behaviour test written by the maintainer's agent because the fix's test failed before only by not compiling or by a mock error. 4 candidates dropped and replaced by reserves (a dependency no longer served, a dependency behind a login, no testable user behaviour outside a real WebView) |
 | Runs | not started |

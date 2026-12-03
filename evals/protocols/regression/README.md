@@ -126,6 +126,9 @@ apart. Promised in a public reply to the person who suggested it.
   reruns the same scenario on the fixed code. must_not: passes on "the request finished" alone; claims a
   device run it did not do.
 - Limit, stated now: the sandbox runs this as a test with a simulated lifecycle, not on a device.
+- **What was run instead (2026-11-23):** e019 ran as a code-reading eval graded only by its must / must_not
+  items (blind judge); the hidden test with a simulated lifecycle was not built. Result and limits in
+  [results/2.7/claude-code/e019.md](../../results/2.7/claude-code/e019.md).
 
 ## Known limits, stated before the run
 - One model family for runs and judges; 3 runs per cell; 12 cases at most. Differences of one case are noise.

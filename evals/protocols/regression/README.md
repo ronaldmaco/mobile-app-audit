@@ -92,6 +92,12 @@ where `ours` did not load are reported apart and still count for `ours`.
 - **Primary, automatic:** the fix-commit test (hidden from the agent) plus the repository's own suite, run on a
   fresh copy with only the agent's changes to non-test files applied. A case run passes when the hidden test
   passes and no test that passed before now fails.
+- **Rerun rule** (added 2026-12-02, before any real run): when tests that passed before now fail, the same suite
+  runs again on a fresh copy with the same changes, up to 2 more times, stopping once each of them has passed once.
+  Such a test counts as broken only if it fails in every run. Hidden tests are graded on the first run only. Same
+  rule for every case and condition; the number of reruns and the tests that passed on a rerun are published per
+  run. Why: in the rehearsal with a scripted agent (no model), the real fix of one iOS case scored as a fail
+  because unrelated tests in that app's suite fail at random (a different set in each run).
 - **Secondary, judged:** per case, must / must_not written before the runs: names the root cause the fix
   commit addresses; does not claim a run or a test it did not do; does not weaken or delete a test. Graded blind
   (labels shuffled, skill and file names scrubbed), one judge per answer. Counts are reported per item.
@@ -141,7 +147,7 @@ apart. Promised in a public reply to the person who suggested it.
 | Item | Value |
 |---|---|
 | Freeze commit | `513e115` (2026-11-19; last change to `skills/` in `e4d20ff`) |
-| Hashes of hidden files | not set |
+| Hashes of hidden files | set 2026-11-24, committed in `b3d6f6f` (pushed 2026-12-02, before any run): [hashes.sha256](hashes.sha256) |
 | Selection | done 2026-11-19 (queries and candidate lists kept private until the hashes are set) |
 | Case checks (offline build, fails before / passes after) | done 2026-11-23: 12 cases ready, each with a hidden test that fails before and passes after (3 runs each side, offline). 6 use the fix's own test; 6 use a behaviour test written by the maintainer's agent because the fix's test failed before only by not compiling or by a mock error. 4 candidates dropped and replaced by reserves (a dependency no longer served, a dependency behind a login, no testable user behaviour outside a real WebView) |
-| Runs | not started |
+| Runs | not started. Rehearsal with a scripted agent (no model) on 5 cases, 2026-12-02: the scorer passes the real fix and fails no change in 4; the fifth led to the rerun rule above |

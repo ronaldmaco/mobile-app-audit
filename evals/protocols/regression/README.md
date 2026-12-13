@@ -119,6 +119,18 @@ where `ours` did not load are reported apart and still count for `ours`.
 - A macOS sandbox per run: a fresh copy of the case repository, its own config dir, the stack's toolchain and
   an offline dependency cache; network only to the model API; no user instruction files or memories.
 - 3 runs per case and condition, in random order, seed recorded.
+- Change during the round (2026-12-13, after 5 of 72 runs): the agent, scoring and suite commands now read stdin
+  from `/dev/null`. Run from an interactive terminal, one scoring's build client stopped after its suite had
+  finished (likely a background process touching the terminal; not verified) and was ended by hand; its score
+  came from the finished test results. The change touches only how commands are started, not the prompts,
+  tests, caps or scoring, and applies to both conditions. Recorded in the round's operator log.
+- Checkpoint added during the round (2026-12-13, after 5 of 72 runs had been seen): run 1 of every case and
+  condition (24 runs) finishes first and is published as a **preliminary, descriptive** table (2.7.1): one row
+  per case, pass or fail per condition, timeouts and whether the skill loaded. It makes no better / worse / no
+  difference claim: the claim rule above needs 3 runs and applies only to the final table. The decision was
+  taken after seeing 5 results (X1-ours pass, A2-ours pass, X4-ours fail, X4-none fail, I1-none fail), for time,
+  not for those results: the round needs about 25 minutes of a single Mac per run. Runs 2 and 3 follow, and the
+  final table (72 runs) is published whatever it shows.
 - Other agents (OpenCode, Gemini CLI, Codex) may run the same cases later; each is reported as its own table.
 
 ## Separate eval in the same release: background, return, tap again

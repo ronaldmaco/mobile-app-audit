@@ -4,7 +4,7 @@ description: Audit, QA, debug and bug-verify a mobile app (iOS, Android, Flutter
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.6.2"
+  version: "2.7.0"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.7.0 (2026-12-13): no skill change; eval e019 (background while a save is in flight): 2/3 with, 0/3 without
+  (3 runs each; criteria written after the device condition, may favour the skill).
 - v2.6.2 (2026-11-18): device condition "background while a request is in flight" in device-testing.md;
   head-to-head vs other mobile QA skills and no skill: no measurable advantage (evals/results/2.6.2).
 - v2.6.1 (2026-11-17): license and metadata in frontmatter; description also names a security review (co-install probe: a security review request loaded

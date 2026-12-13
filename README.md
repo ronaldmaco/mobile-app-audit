@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.6.2-22c55e" alt="Version 2.6.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.7.0-22c55e" alt="Version 2.7.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-supported-0ea5e9" alt="iOS, Android, Flutter, React Native">
   <a href="#-compatibility"><img src="https://img.shields.io/badge/Agent%20Skills%20format-validated%20on%20Claude%20Code-d97757" alt="Agent Skills format, validated on Claude Code"></a>
@@ -12,6 +12,7 @@
   <a href="evals/results/2.5.0/claude-code/triggers.md"><img src="https://img.shields.io/badge/trigger%20eval%20%282.5.0%29-loads%208%2F8%20%C2%B7%20false%200%2F6%20%C2%B7%201%20run%20each-8b5cf6" alt="Trigger eval (2.5.0): loads on 8/8 requests it should, 0/6 it should not, 1 run each, prompts written with the description"></a>
   <a href="evals/results/2.6.0/claude-code/summary.md"><img src="https://img.shields.io/badge/evals%20e015--e018%20%282.6.0%29-with%20skill%204%2F4%20%C2%B7%20without%202%2F4%20%C2%B7%201%20run%20each-8b5cf6" alt="Evals e015-e018 (2.6.0): with skill 4/4, without 2/4, 1 run per condition, written with the references they test"></a>
   <a href="evals/results/2.6.2/claude-code/summary.md"><img src="https://img.shields.io/badge/head--to--head%20%282.6.2%29-no%20measurable%20advantage%20%C2%B7%203%20runs%20each-64748b" alt="Head-to-head 2.6.2: no measurable advantage, 3 runs each"></a>
+  <a href="evals/results/2.7/claude-code/e019.md"><img src="https://img.shields.io/badge/eval%20e019%20%282.7%29-with%20skill%202%2F3%20%C2%B7%20without%200%2F3%20%C2%B7%203%20runs%20each-8b5cf6" alt="Eval e019 (2.7): with skill 2/3, without 0/3, 3 runs each, not significant"></a>
   <a href="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml"><img src="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml/badge.svg" alt="Anonymisation check"></a>
 </p>
 
@@ -161,6 +162,10 @@ The cases are also an **[eval set](evals/)**: each one has a prompt, a small fix
 
 **Against other mobile skills (2.6.2):** three tasks with fixtures written from scratch (verify and fix a reported bug, audit an unfinished Expo app, App Store readiness), run with this skill, the web-to-mobile-magic-plugin skills, appstore-review-skill (store task only) and no skill; 3 runs each, criteria hashed before the runs, blind judge. **No skill showed a measurable advantage:** without any skill the model passed every run of all three tasks, and the bug and store tasks hit the ceiling in every condition. One web-to-mobile run failed the unfinished-app task (2/3). The fixtures were written by the maintainer's agent. [Details and limits](evals/results/2.6.2/claude-code/summary.md).
 
+**Background while a save is in flight (2.7):** e019, suggested in a public reply to the launch post: background the app during a save, come back, tap again. With the skill 2/3 pass, without 0/3 (3 runs each, blind judge). All six answers found and fixed the three causes; the difference is the check of both the server (exactly one note) and the screen after the return. 3 runs is a direction, not a significant result; the criteria were written after the device condition they test, so they may favour the skill, and the agents had no device, so the checks were described, not run. [Details and limits](evals/results/2.7/claude-code/e019.md).
+
+**Next: held-out real bugs (2.7.1).** 12 real bug reports from open-source apps (4 Android, 4 iOS, 4 Flutter / React Native), each with a hidden test that fails before the fix and passes after it, run with and without the skill, 3 runs each. The protocol was written before any run and every result will be published, losses included. [Protocol](evals/protocols/regression/README.md).
+
 **How we report results.** Every number above links to a results file with its runs, model and limits. Results where the skill adds nothing (Android 5/5 with and without it, e014 at the ceiling, the 2.6.2 head-to-head) are published like the rest, and where an eval favours the skill, the results say so. If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
 
 ## 🔌 Compatibility
@@ -180,7 +185,7 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 | Native iOS (Swift, UIKit) | ✅ Used in real audits |
 | Native Android (Kotlin, legacy Java, XML views) | ✅ Used in real audits (cases 008-012) |
 | Flutter, React Native / Expo | ✔️ Covered by the checklist |
-| Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned for 2.8 |
+| Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned for 2.10 |
 
 ## 🧭 Roadmap
 
@@ -192,9 +197,12 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 - [x] **2.6 Audit depth:** autopsy and future-risk modes, first-time user sweep, build health gates, measured performance, a security reference and store rules confirmed on the official pages (each check with a way to verify it), evals e015-e018, a demo GIF from a real simulator run
 - [x] **2.6.1 Next to neighbours:** which skill loads when mobile-mcp and agent-device skills are installed too ([results](evals/results/2.6.0/claude-code/coinstall.md)); a security review request loaded no skill, fixed in the description and re-measured; license and version in the skill's own metadata
 - [x] **2.6.2 Head-to-head:** against other mobile QA skills and no skill on the same tasks; no measurable advantage with these fixtures ([results](evals/results/2.6.2/claude-code/summary.md))
-- [ ] **2.7 Flows:** OTP and 2FA, social login and passkeys, magic links, payments and subscriptions, onboarding and permissions, offline sync, uploads, forced update
-- [ ] **2.8 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals
-- [ ] **2.9 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin
+- [x] **2.7 Background mid-save:** eval e019 from a public suggestion, 2/3 with the skill vs 0/3 without, 3 runs each ([results](evals/results/2.7/claude-code/e019.md))
+- [ ] **2.7.1 Held-out real bugs:** 12 real bug reports from open-source apps, hidden tests, with and without the skill, 3 runs each ([protocol](evals/protocols/regression/README.md))
+- [ ] **2.8 Markets:** checks for rules that depend on where an app is published (consent before tracking, data rights, age signals, store fields per market), each with its official source
+- [ ] **2.9 Flows:** OTP and 2FA, social login and passkeys, magic links, payments and subscriptions, onboarding and permissions, offline sync, uploads, forced update
+- [ ] **2.10 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals
+- [ ] **2.11 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin
 - [ ] A Maestro flow for every verified bug, so the scenario runs in CI
 - [ ] Spec conformance, data correctness (calculations, time zones, sync), architecture review
 

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.7.0-22c55e" alt="Version 2.7.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.7.1-22c55e" alt="Version 2.7.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-supported-0ea5e9" alt="iOS, Android, Flutter, React Native">
   <a href="#-compatibility"><img src="https://img.shields.io/badge/Agent%20Skills%20format-validated%20on%20Claude%20Code-d97757" alt="Agent Skills format, validated on Claude Code"></a>
@@ -13,6 +13,7 @@
   <a href="evals/results/2.6.0/claude-code/summary.md"><img src="https://img.shields.io/badge/evals%20e015--e018%20%282.6.0%29-with%20skill%204%2F4%20%C2%B7%20without%202%2F4%20%C2%B7%201%20run%20each-8b5cf6" alt="Evals e015-e018 (2.6.0): with skill 4/4, without 2/4, 1 run per condition, written with the references they test"></a>
   <a href="evals/results/2.6.2/claude-code/summary.md"><img src="https://img.shields.io/badge/head--to--head%20%282.6.2%29-no%20measurable%20advantage%20%C2%B7%203%20runs%20each-64748b" alt="Head-to-head 2.6.2: no measurable advantage, 3 runs each"></a>
   <a href="evals/results/2.7/claude-code/e019.md"><img src="https://img.shields.io/badge/eval%20e019%20%282.7%29-with%20skill%202%2F3%20%C2%B7%20without%200%2F3%20%C2%B7%203%20runs%20each-8b5cf6" alt="Eval e019 (2.7): with skill 2/3, without 0/3, 3 runs each, not significant"></a>
+  <a href="evals/results/2.7.1/claude-code/regression-run1.md"><img src="https://img.shields.io/badge/real%20bugs%20run%201%20%282.7.1%29-5%2F12%20vs%204%2F12%20%C2%B7%20skill%20loaded%202%2F12%20%C2%B7%20no%20claim-64748b" alt="Real bugs run 1 (2.7.1): 5/12 with skill installed vs 4/12 without, skill loaded in 2 of 12 runs, descriptive, no claim"></a>
   <a href="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml"><img src="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml/badge.svg" alt="Anonymisation check"></a>
 </p>
 
@@ -70,7 +71,7 @@ Update later with `/plugin marketplace update mobile-app-audit`.
 
 **Claude.ai / Claude desktop.** Zip the folder `skills/mobile-app-audit/` (the one that contains `SKILL.md`) and upload it in **Settings → Capabilities → Skills**.
 
-**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and other agents.** The skill follows the open [Agent Skills](https://agentskills.io) format. One command installs it in `~/.agents/skills`, a folder that Codex, Cursor and OpenCode all read:
+**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and other agents.** The skill follows the open [Agent Skills](https://agentskills.io) format. One command installs it for the agents it finds on your machine: `~/.claude/skills` if Claude Code is installed (Cursor and OpenCode read it too), and `~/.agents/skills` for Codex, Gemini CLI and Copilot:
 ```bash
 git clone https://github.com/ronaldmaco/mobile-app-audit.git && mobile-app-audit/scripts/install.sh
 ```
@@ -79,7 +80,16 @@ Folders for every agent, project installs and what the skill needs from the agen
 **skills CLI (any agent).** `npx skills add ronaldmaco/mobile-app-audit`. It is a third-party installer: it asks which agents to install for and whether to install for the project or globally, and may offer an unrelated extra skill (you can answer no). Keep only one installed copy. Another project's skill is also named `mobile-app-audit`; see [docs/INSTALL.md](docs/INSTALL.md) before installing both.
 </details>
 
-Then just ask:
+**Then ask, starting with the skill's name.** Agents may skip a skill when the request looks like a task they can do alone, and with real bug reports from open-source apps Claude Code loaded this one in only 2 of 12 sessions when it was not named ([details](evals/results/2.7.1/claude-code/regression-run1.md)). Naming it makes sure it is used:
+
+| Agent | Start your message with |
+|---|---|
+| Claude Code, plugin install | `/mobile-app-audit:mobile-app-audit` |
+| Claude Code, folder install; Cursor; Copilot | `/mobile-app-audit` |
+| Codex | `$mobile-app-audit` |
+| OpenCode | `@mobile-app-audit` |
+
+For example: `/mobile-app-audit Users say the app charges them twice when they pay.` Other requests it is made for:
 
 - *"A user sent this video: saving the profile fails. Verify the bug and fix it."*
 - *"We fixed this last week but users still see it. Find out why."*
@@ -164,7 +174,7 @@ The cases are also an **[eval set](evals/)**: each one has a prompt, a small fix
 
 **Background while a save is in flight (2.7):** e019, suggested in a public reply to the launch post: background the app during a save, come back, tap again. With the skill 2/3 pass, without 0/3 (3 runs each, blind judge). All six answers found and fixed the three causes; the difference is the check of both the server (exactly one note) and the screen after the return. 3 runs is a direction, not a significant result; the criteria were written after the device condition they test, so they may favour the skill, and the agents had no device, so the checks were described, not run. [Details and limits](evals/results/2.7/claude-code/e019.md).
 
-**Next: held-out real bugs (2.7.1).** 12 real bug reports from open-source apps (4 Android, 4 iOS, 4 Flutter / React Native), each with a hidden test that fails before the fix and passes after it, run with and without the skill, 3 runs each. The protocol was written before any run and every result will be published, losses included. [Protocol](evals/protocols/regression/README.md).
+**Held-out real bugs (2.7.1), descriptive only.** 12 real bug reports from open-source apps (4 Android, 4 iOS, 4 Flutter / React Native), each with a hidden test that fails before the fix and passes after it; the prompt is the reporter's text and does not name the skill. 1 run per case: 5/12 pass with the skill installed, 4/12 without, one case differs. **The skill loaded in only 2 of 12 runs** where it was installed, so the table mostly compares the model with itself. Runs 2 and 3 were cancelled after the results were seen, so the round makes no claim; the harness was not a default Claude Code setup. [Details, limits and deviations](evals/results/2.7.1/claude-code/regression-run1.md).
 
 **How we report results.** Every number above links to a results file with its runs, model and limits. Results where the skill adds nothing (Android 5/5 with and without it, e014 at the ceiling, the 2.6.2 head-to-head) are published like the rest, and where an eval favours the skill, the results say so. If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
 
@@ -198,7 +208,8 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 - [x] **2.6.1 Next to neighbours:** which skill loads when mobile-mcp and agent-device skills are installed too ([results](evals/results/2.6.0/claude-code/coinstall.md)); a security review request loaded no skill, fixed in the description and re-measured; license and version in the skill's own metadata
 - [x] **2.6.2 Head-to-head:** against other mobile QA skills and no skill on the same tasks; no measurable advantage with these fixtures ([results](evals/results/2.6.2/claude-code/summary.md))
 - [x] **2.7 Background mid-save:** eval e019 from a public suggestion, 2/3 with the skill vs 0/3 without, 3 runs each ([results](evals/results/2.7/claude-code/e019.md))
-- [ ] **2.7.1 Held-out real bugs:** 12 real bug reports from open-source apps, hidden tests, with and without the skill, 3 runs each ([protocol](evals/protocols/regression/README.md))
+- [x] **2.7.1 Real bugs, run 1:** 12 real bug reports from open-source apps; the skill loaded in 2 of 12 runs, so the round makes no claim ([results](evals/results/2.7.1/claude-code/regression-run1.md)); installer fixed for Claude Code; how to name the skill in each agent
+- [ ] **2.7.2 Loading and content:** how often the skill loads in a default setup on real reports, then the skill named in the prompt vs no skill
 - [ ] **2.8 Markets:** checks for rules that depend on where an app is published (consent before tracking, data rights, age signals, store fields per market), each with its official source
 - [ ] **2.9 Flows:** OTP and 2FA, social login and passkeys, magic links, payments and subscriptions, onboarding and permissions, offline sync, uploads, forced update
 - [ ] **2.10 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals

@@ -16,3 +16,11 @@ Instructions for coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI,
 6. **Release:** update `CHANGELOG.md`, bump the version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and validate JSON with `python3 -m json.tool`.
 7. **Honest claims.** Every number in a public text (README, CHANGELOG, results, badges, the skill description, posts) comes from a raw result file and states its runs, model and limits. Publish losses and ceilings too. Mark anything not verified as not verified. A store or security rule goes in only with its official source and a way to verify it. If a sentence says more than the data, rewrite it, even if the maintainer wrote it. Show this through our own evidence; never call other projects dishonest.
 8. Do not push. The maintainer reviews and pushes.
+9. **Evals measure what users get.** Learned the hard way twice (the 2.4.1 e014 pilots and the 2.7 regression round, where the skill rarely loaded, so the runs measured the model without it):
+   - Check in every run whether the skill loaded before counting any result, and report it.
+   - Measure loading and content separately: loading with the skill installed and not named; content with the skill named at the start of the prompt.
+   - Loading is measured on text we did not write (real issues, store reviews, requests from people who have not read the description), with near-miss negatives.
+   - Keep three prompt sets: one to diagnose, one to measure, one held back to confirm. Whoever edits the description sees only the first.
+   - Use a user's default agent setup (bundled skills on, installed the way `docs/INSTALL.md` says), unless the goal is to isolate something; then say so.
+   - Write down what will be published for each possible outcome before the runs. Check disk, power and usage limits before a long run.
+   - Once a month, read the skills docs and changelogs of the agents in `docs/INSTALL.md`; note changes in the private backlog.

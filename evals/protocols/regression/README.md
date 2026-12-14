@@ -131,6 +131,11 @@ where `ours` did not load are reported apart and still count for `ours`.
   taken after seeing 5 results (X1-ours pass, A2-ours pass, X4-ours fail, X4-none fail, I1-none fail), for time,
   not for those results: the round needs about 25 minutes of a single Mac per run. Runs 2 and 3 follow, and the
   final table (72 runs) is published whatever it shows.
+- **Runs 2 and 3 cancelled (2026-12-13, after all 24 run-1 results had been seen).** The skill loaded in 2 of 12
+  installed runs, so more runs would mostly compare the model with itself. The round ends with the descriptive
+  run-1 table (`evals/results/2.7.1/claude-code/regression-run1.md`) and makes no claim; the question it was built
+  for stays unanswered. Next tests measure loading (default setup) and content (skill named in the prompt)
+  separately, each with its own protocol written before its runs.
 - Other agents (OpenCode, Gemini CLI, Codex) may run the same cases later; each is reported as its own table.
 
 ## Separate eval in the same release: background, return, tap again

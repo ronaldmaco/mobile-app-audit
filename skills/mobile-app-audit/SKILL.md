@@ -4,7 +4,7 @@ description: Audit, QA, debug and bug-verify a mobile app (iOS, Android, Flutter
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.7.0"
+  version: "2.7.1"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.7.1 (2026-12-13): no skill change; installer fix (Claude Code); regression run 1: loaded in 2/12 installed
+  runs with real bug reports (descriptive, harness not a default setup).
 - v2.7.0 (2026-12-13): no skill change; eval e019 (background while a save is in flight): 2/3 with, 0/3 without
   (3 runs each; criteria written after the device condition, may favour the skill).
 - v2.6.2 (2026-11-18): device condition "background while a request is in flight" in device-testing.md;

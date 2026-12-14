@@ -2,15 +2,19 @@
 
 The skill is a folder, `skills/mobile-app-audit/`, with a `SKILL.md` file that follows the open [Agent Skills](https://agentskills.io) format. Any agent that reads that format can use it. Install **one** copy per agent: some agents read several folders, and a second, older copy can load instead of the latest one.
 
-## Quickest: one folder for most agents
+## Quickest: one command for the agents on your machine
 
 ```bash
 git clone https://github.com/ronaldmaco/mobile-app-audit.git
 cd mobile-app-audit
-scripts/install.sh            # copies to ~/.agents/skills/mobile-app-audit
+scripts/install.sh
 ```
 
-`~/.agents/skills` is read by Codex, Cursor and OpenCode, so one install covers all three. Add `--link` to symlink the folder instead of copying it, so `git pull` updates the skill. The script warns you if it finds another copy.
+The script looks for the agents installed on your machine. If it finds Claude Code, it copies the skill to `~/.claude/skills` (Claude Code does not read `~/.agents/skills`, checked with 2.1.321; Cursor and OpenCode read `~/.claude/skills` too). If it finds Codex, Gemini CLI or Copilot, or no agent at all, it also copies it to `~/.agents/skills`. It prints every folder it used. Before 2.7.1 the script used only `~/.agents/skills`, so Claude Code users who ran it without `--agent claude` did not get the skill; run it again.
+
+**Make sure it is used:** start your message with the skill's name, for example `/mobile-app-audit` in Claude Code (`/mobile-app-audit:mobile-app-audit` with the plugin), `$mobile-app-audit` in Codex, `@mobile-app-audit` in OpenCode. Without the name, the agent decides on its own and may not load it.
+
+Add `--link` to symlink the folder instead of copying it, so `git pull` updates the skill. The script warns you if it finds another copy.
 
 ## Per agent
 
@@ -55,5 +59,6 @@ How the skill behaved in each agent, on the eval set in [`evals/`](../evals/). A
 | Claude Code (Opus 5.5) | 2.6.0, 2.6.1 | Co-install probe next to the mobile-mcp and agent-device skills: loads on 20/24 bug reports and audits, 0/12 device-only actions; a security review request loaded no skill (0/3); dogfood-style requests went to `dogfood` (3 runs each, 4-turn cap). Second run with the 2.6.1 description: 24/24 bug reports, 9/9 new security reviews, 0/21 should-not. [Details](../evals/results/2.6.0/claude-code/coinstall.md) |
 | Claude Code (Opus 5.5) | 2.6.2 | Head-to-head with the web-to-mobile-magic-plugin skills, appstore-review-skill (store task only) and no skill: 3 tasks, 3 runs each, blind judge. Every condition passed the bug and store tasks in every run; unfinished-app audit: this skill 3/3, no skill 3/3, web-to-mobile 2/3. No measurable advantage for this skill. [Details](../evals/results/2.6.2/claude-code/summary.md) |
 | Claude Code (Opus 5.5) | 2.7.0 | Eval e019 (background while a save is in flight): 2/3 with the skill, 0/3 without (3 runs each, blind judge; not significant; criteria may favour the skill). [Details](../evals/results/2.7/claude-code/e019.md) |
+| Claude Code (Opus 5.5) | 2.7.1 | 12 real bug reports from open-source apps, reporter's text as the prompt, 1 run each: 5/12 pass with the skill installed, 4/12 without; the skill loaded in only 2 of 12 installed runs (bundled skills off, folder install). Descriptive, no claim. Name the skill in the prompt to be sure it is used. [Details](../evals/results/2.7.1/claude-code/regression-run1.md) |
 | OpenCode 1.18 | 2.3.0 | `opencode debug skill` lists the skill from a project's `.agents/skills`. Eval runs did not finish: the default model was unavailable and two free models timed out, so behaviour is not measured yet. |
 | Gemini CLI 0.58 | 2.3.0 | Ran eval e003 headless (`--skip-trust`, plan mode) with the skill in the project's `.agents/skills`. The answer found the cause but showed no sign of the skill (no impact map, no Verified/Suspected, no Home fallback), so the skill was most likely not loaded or not triggered. Checking discovery was blocked by the account's daily quota. To retry: install with `scripts/install.sh --agent gemini`, check `gemini skills list`, and ask for the skill by name. |

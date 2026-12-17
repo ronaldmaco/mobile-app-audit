@@ -1,10 +1,10 @@
 ---
 name: mobile-app-audit
-description: Audit, QA, debug and bug-verify a mobile app (iOS, Android, Flutter, React Native, any stack) with evidence - code review, device testing, backend/CDN, security, performance, accessibility, store readiness - and fix without changing the design. Use whenever users, testers or reviewers report that something in a mobile app is wrong, wrong only for some users, intermittent, or still failing after a fix (for example payments, checkout, login, screens that never load), to find the root cause and fix it; also to audit, test or validate an app, for a security review of an app or one of its flows, to confirm a reported bug or a claimed fix, before store submission or after a rejection.
+description: "Use this skill first whenever someone reports a problem in a mobile app (iOS, Android, Flutter, React Native, any stack): a GitHub issue or bug report with steps to reproduce, an App Store or Google Play review, a crash, a user or tester complaint, something that fails only sometimes, only for some users, or again after a fix. Load it before reading code, even when the fix looks small: it finds the root cause with evidence, fixes it without changing the design, and checks the fix on the build users run. Also use it to audit, QA or security-review an app or one of its flows, to confirm a claimed fix, and before store submission or after a rejection. Not for CI, docs, dependency bumps, refactors, translations or server-only code with no symptom in the app."
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.7.1"
+  version: "2.7.2"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,7 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.7.2 (2026-12-17): description rewritten to start from the report (issue, store review, crash, complaint) and load before reading code; activation on real reports, set C: 18/18 vs 13/18 before, negatives 0/10
 - v2.7.1 (2026-12-13): no skill change; installer fix (Claude Code); regression run 1: loaded in 2/12 installed
   runs with real bug reports (descriptive, harness not a default setup).
 - v2.7.0 (2026-12-13): no skill change; eval e019 (background while a save is in flight): 2/3 with, 0/3 without

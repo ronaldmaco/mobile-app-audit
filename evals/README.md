@@ -30,6 +30,7 @@ Run each eval **without** the skill too, at least once per agent. The difference
 | 2.6.0 | Claude Code, Opus 5.5 | 4/4 (23/23 checks) | 2/4 (21/23 checks, 1 must_not hit) | e015-e018 (store, security, autopsy, future risk). 1 run each, blind judge. Written with the references they test, so they favour the skill; e015-e016 do not separate the two. [Details and limits](results/2.6.0/claude-code/summary.md) |
 | 2.7.0 | Claude Code, Opus 5.5 | 2/3 runs (14/15 checks) | 0/3 runs (11/15 checks) | e019 (background while a save is in flight). 3 runs each, blind judge; not significant. Criteria written after the device condition they test, so they may favour the skill; no device, checks described, not run. [Details and limits](results/2.7/claude-code/e019.md) |
 | 2.7.1 | Claude Code, Opus 5.5 | 5/12 (skill loaded in 2) | 4/12 | 12 real bug reports, hidden tests, 1 run each, descriptive; runs 2-3 cancelled after the results were seen. [Details and limits](results/2.7.1/claude-code/regression-run1.md) |
+| 2.7.2 | Claude Code, Opus 5.5 | Loads: 18/18 reports, 0/10 negatives (set C) | 2.7.1 description: 13/18 reports (set C) | Activation on real GitHub reports and App Store reviews, skill installed and not named; 3 runs per prompt; protocol hashed before the runs. [Details](results/2.7.2/claude-code/activation.md) |
 
 ## Adding an eval
 Every new case in `cases/` should get one: a fixture that reproduces it in as few lines as possible, the user's words as the prompt, and must / must_not items that a reviewer can check without guessing.

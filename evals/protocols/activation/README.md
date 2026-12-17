@@ -2,6 +2,8 @@
 
 **Status: written and hashed on 2026-12-13, before any run of the sets below.**
 
+**Run 2026-12-13 to 2026-12-17.** Results and the four deviations from this text: [`evals/results/2.7.2/`](../../results/2.7.2/claude-code/activation.md).
+
 Question: with the skill installed as a Claude Code plugin and **not named in the prompt**, how often does the agent load it when someone reports a bug in a mobile app, and how often does it load it when it should not?
 
 Why: in the 2.7 regression round the skill loaded in 2 of 12 runs on real bug reports ([results](../../results/2.7.1/claude-code/regression-run1.md)), while earlier loading tests used prompts written by the maintainer on a small fixture.

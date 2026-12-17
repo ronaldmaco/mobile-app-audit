@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 
 ## Unreleased
 
+## 2.7.2 - 2026-12-17
+The skill now loads on its own for real bug reports. Only the description changed; the method is the same.
+- **New description.** It starts from the situation ("Use this skill first whenever someone reports a problem in a mobile app"), names the forms a report takes (an issue with steps, a store review, a crash, a complaint, something that fails only sometimes or again after a fix), says to load it before reading code, and ends with what it is not for (CI, docs, dependency bumps, refactors, translations, server-only code).
+- **Measured on text we did not write (`evals/results/2.7.2/`).** Real GitHub bug reports and App Store reviews from 10 open-source mobile apps, plus near-miss tasks from the same repositories, picked by rule by a separate agent. Protocol, threshold and published statements hashed before the runs (`evals/protocols/activation/`). Claude Code, Opus 5.5, skill installed as a plugin and not named, 3 runs per prompt. Measure set: 18/18 reports with the new description, 9/18 with the 2.7.1 one; confirm set, sealed until then: 18/18 vs 13/18; near-miss negatives 0/10 in both sets.
+- **Limits:** one agent and model; one message per session in the eval tool's isolated setup (no user CLAUDE.md or other plugins); App Store reviews only; requests from people who had not seen the description were planned but not collected; loading is not quality. Deviations (reruns after usage limits and a sleep, the 2.7.1 description run only on the confirm set's reports, prompt texts kept private) are listed in the results file.
+- Roadmap: content on real reports (skill named vs no skill) moves to 2.7.3.
+
 ## 2.7.1 - 2026-12-13
 The installer now works for Claude Code users, and the first real-bug round is published as a descriptive table. The skill's content is unchanged.
 - **Installer fix.** `scripts/install.sh` with no options copied the skill only to `~/.agents/skills`, which Claude Code does not read (checked with Claude Code 2.1.321 in a clean home folder): Claude Code users who followed the quickest path got no skill. It now installs to `~/.claude/skills` when it finds Claude Code (Cursor and OpenCode read that folder too) and to `~/.agents/skills` when it finds Codex, Gemini CLI or Copilot, or no agent; it prints every folder it used and how to name the skill in each agent. Checked in four clean home folders and end to end with Claude Code. If you ran it before, run it again.

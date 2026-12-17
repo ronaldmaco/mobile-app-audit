@@ -13,7 +13,7 @@ Instructions for coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI,
 3. **Keep the core short.** New detail goes in a reference file; `SKILL.md` only points to it.
 4. **Every check says how to verify it** (a command, tool or code path), not only what to look for.
 5. **New case = new eval.** Add `cases/NNN-*.md` and an entry in `evals/evals.json` with a minimal fixture written from scratch.
-6. **Release:** update `CHANGELOG.md`, bump the version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and validate JSON with `python3 -m json.tool`.
+6. **Release:** update `CHANGELOG.md`; bump the version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `metadata.version` in `SKILL.md`; update the README (version badge, results, roadmap) and the compatibility table in `docs/INSTALL.md`; validate JSON with `python3 -m json.tool`.
 7. **Honest claims.** Every number in a public text (README, CHANGELOG, results, badges, the skill description, posts) comes from a raw result file and states its runs, model and limits. Publish losses and ceilings too. Mark anything not verified as not verified. A store or security rule goes in only with its official source and a way to verify it. If a sentence says more than the data, rewrite it, even if the maintainer wrote it. Show this through our own evidence; never call other projects dishonest.
 8. Do not push. The maintainer reviews and pushes.
 9. **Evals measure what users get.** Learned the hard way twice (the 2.4.1 e014 pilots and the 2.7 regression round, where the skill rarely loaded, so the runs measured the model without it):

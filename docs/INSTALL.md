@@ -25,8 +25,10 @@ Add `--link` to symlink the folder instead of copying it, so `git pull` updates 
 | **OpenAI Codex** | `~/.agents/skills` | `.agents/skills` | `scripts/install.sh` | not yet |
 | **Cursor** | `~/.agents/skills` or `~/.cursor/skills` | `.agents/skills` or `.cursor/skills` | `scripts/install.sh` | not yet |
 | **OpenCode** | `~/.agents/skills` or `~/.config/opencode/skills` | `.agents/skills` or `.opencode/skills` | `scripts/install.sh` | see [compatibility](#compatibility-results) |
-| **Gemini CLI** | `~/.gemini/skills` | `.gemini/skills` or `.agents/skills` | `scripts/install.sh --agent gemini` | see [compatibility](#compatibility-results) |
-| **GitHub Copilot** (CLI, VS Code agent mode, cloud agent) | `~/.copilot/skills` | `.github/skills` or `.agents/skills` | `scripts/install.sh --agent copilot` | not yet |
+| **Gemini CLI** | `~/.gemini/skills` or `~/.agents/skills` | `.gemini/skills` or `.agents/skills` | `scripts/install.sh --agent gemini` | see [compatibility](#compatibility-results) |
+| **GitHub Copilot** (CLI, VS Code agent mode, cloud agent) | `~/.copilot/skills` or `~/.agents/skills` (CLI) | `.github/skills` or `.agents/skills` | `scripts/install.sh --agent copilot` | not yet |
+
+Folders for Gemini CLI and Copilot are taken from their official docs ("Managing Agent Skills" for Gemini CLI, "Adding agent skills" for Copilot CLI; checked 2026-12-17), not tested by us.
 
 For one repository only, shared with your team through git: `scripts/install.sh --project /path/to/app` puts it in `.agents/skills`, which Codex, Cursor, Copilot, Gemini CLI and OpenCode all read.
 

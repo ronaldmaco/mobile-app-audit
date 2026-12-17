@@ -185,7 +185,7 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 |---|---|
 | Native iOS (Swift, UIKit) | ✅ Used in real audits |
 | Native Android (Kotlin, legacy Java, XML views) | ✅ Used in real audits (cases 008-012) |
-| Flutter, React Native / Expo | ✔️ Covered by the checklist |
+| Flutter, React Native / Expo | ✔️ Covered by the checklist; real bug reports from open-source Flutter and React Native apps used in the [2.7.1](evals/results/2.7.1/claude-code/regression-run1.md) and [2.7.2](evals/results/2.7.2/claude-code/activation.md) tests, no real audit yet |
 | Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned for 2.10 |
 
 ## 🧭 Roadmap

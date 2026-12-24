@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.7.2-22c55e" alt="Version 2.7.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.8.0-22c55e" alt="Version 2.8.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-supported-0ea5e9" alt="iOS, Android, Flutter, React Native">
   <a href="#-compatibility"><img src="https://img.shields.io/badge/Agent%20Skills%20format-validated%20on%20Claude%20Code-d97757" alt="Agent Skills format, validated on Claude Code"></a>
@@ -91,6 +91,7 @@ For example: `/mobile-app-audit Users say the app charges them twice when they p
 - *"We fixed this last week but users still see it. Find out why."*
 - *"Audit the login and checkout flows."*
 - *"Get the app ready for App Store review."*
+- *"We publish in the EU, Brazil and the US. What are we missing?"*
 
 ## 🔍 How it works
 
@@ -119,7 +120,7 @@ flowchart LR
     F -- not yet --> H["Report the<br/>exact state"]
 ```
 
-It covers code review, build health (lint, tests, release build), device testing under bad conditions (slow or lost network, app killed, other regions, old data), a first-time user sweep (impatient, skeptic, small screen and slow network, other language, breaker), backend and CDN checks, security (ranked checks based on OWASP MASVS, each with a way to verify it), measured performance, accessibility, production crashes and store rules confirmed on the official Apple and Google pages. Before a Critical or High finding, the agent writes down how it tried to prove itself wrong.
+It covers code review, build health (lint, tests, release build), device testing under bad conditions (slow or lost network, app killed, other regions, old data), a first-time user sweep (impatient, skeptic, small screen and slow network, other language, breaker), backend and CDN checks, security (ranked checks based on OWASP MASVS, each with a way to verify it), measured performance, accessibility, production crashes and store rules confirmed on the official Apple and Google pages. When you name the countries you publish in, it also checks rules that depend on them (consent, data rights, age signals, store fields) and reports facts for legal review, not legal advice. Before a Critical or High finding, the agent writes down how it tried to prove itself wrong.
 
 ## 📄 What you get
 
@@ -163,7 +164,8 @@ Claude Code with Opus 5.5 is the only agent measured. Each line links to its run
 - **It loads when it should (2.7.2).** We installed it as a plugin and did not name it. It loaded for 18 of 18 real GitHub bug reports and App Store reviews from open-source apps it had never seen. The 2.7.1 description loaded for 13 of 18. It loaded for 0 of 10 near-miss tasks in the same repositories. 3 runs per prompt; protocol hashed before the runs. [Details](evals/results/2.7.2/claude-code/activation.md)
 - **The model is strong without it.** We compared this skill with other mobile QA skills and with no skill, on three tasks (2.6.2). No skill showed a measurable advantage: without any skill the model passed every run. [Details](evals/results/2.6.2/claude-code/summary.md)
 - **Real bugs with hidden tests (2.7.1).** One run of 12 real bugs: 5/12 passed with the skill installed, 4/12 without. The skill loaded in only 2 of those runs, so this makes no claim about what the skill adds. Measuring that, with the skill named, is the next step (2.7.3). [Details](evals/results/2.7.1/claude-code/regression-run1.md)
-- **The evals built from our own cases favour the skill.** These are e001-e019, built from the cases in this repo or written alongside the references they test. With the skill: 8/8 (2.2.0), 4/4 (2.6.0) and 2/3 (e019). Without it: 5/8, 2/4 and 0/3. Most of these are 1 run each. The Android evals pass both ways (5/5). The differences are method: impact map, verification of server and screen, and a dated source for each future risk.
+- **Rules by market (2.8).** On one fixture, with the skill named: 3/3 runs passed, 0/3 without it. All six answers found the main problems; only those with the skill gave the device check and the Google Play deadline with its source. The eval favours the skill, and it also showed a gap: the answers with the skill left out laws the reference does not cover, such as COPPA, that the answers without it raised. [Details](evals/results/2.8/claude-code/e020.md)
+- **The evals built from our own cases favour the skill.** These are e001-e020, built from the cases in this repo or written alongside the references they test. With the skill: 8/8 (2.2.0), 4/4 (2.6.0), 2/3 (e019) and 3/3 (e020). Without it: 5/8, 2/4, 0/3 and 0/3. Most of these are 1 run each. The Android evals pass both ways (5/5). The differences are method: impact map, verification of server and screen, and a dated source for each future risk.
 
 Every result, with its version and limits: [evals/README.md](evals/README.md#results).
 
@@ -202,7 +204,7 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 - [x] **2.7.1 Real bugs, run 1:** 12 real bug reports from open-source apps; the skill loaded in 2 of 12 runs, so the round makes no claim ([results](evals/results/2.7.1/claude-code/regression-run1.md)); installer fixed for Claude Code; how to name the skill in each agent
 - [x] **2.7.2 Loading:** the description rewritten so the skill loads on real bug reports and store reviews: 18/18 vs 13/18 before on a sealed set, 0/10 near-miss negatives ([results](evals/results/2.7.2/claude-code/activation.md))
 - [ ] **2.7.3 Content:** on real bug reports, the skill named in the prompt vs no skill
-- [ ] **2.8 Markets:** checks for rules that depend on where an app is published (consent before tracking, data rights, age signals, store fields per market), each with its official source
+- [x] **2.8 Markets:** checks for rules that depend on where an app is published (consent before tracking, data rights, age signals, store fields per market), each with its official source; eval e020: 3/3 with the skill named vs 0/3 without, 3 runs each, favours the skill ([results](evals/results/2.8/claude-code/e020.md))
 - [ ] **2.9 Flows:** OTP and 2FA, social login and passkeys, magic links, payments and subscriptions, onboarding and permissions, offline sync, uploads, forced update
 - [ ] **2.10 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals
 - [ ] **2.11 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin

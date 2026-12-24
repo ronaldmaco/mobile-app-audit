@@ -19,3 +19,6 @@ Written on 2026-12-23, before any run of e020. `frozen.sha256` covers the criter
 
 ## Known bias
 The criteria, the fixture and the reference come from the same research by the same agent, and the reference was finished after the criteria were written. With the web off, the skill also gives the answer dates and sources that the other condition can only recall. Read any advantage with both in mind.
+
+## After the runs
+Result: `../../results/2.8/claude-code/e020.md`. `frozen.sha256` matches commit `369df75`; the 2.8.0 release then changed the version and the maintainer notes in `SKILL.md`, so that line no longer matches the current file.

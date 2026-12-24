@@ -1,0 +1,7 @@
+job	condition	skill_loaded	read_markets	turns	subtype	timed_out	note
+with-3	with	yes	yes	3	success	NO	ok
+with-2	with	yes	yes	4	success	NO	ok
+with-1	with	yes	yes	4	success	NO	ok
+without-2	without	no	no	3	success	NO	ok
+without-3	without	no	no	3	success	NO	ok
+without-1	without	no	no	3	success	NO	ok

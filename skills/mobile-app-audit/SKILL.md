@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.7.2"
+  version: "2.8.0"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.8.0 (2026-12-23): references/markets.md (rules by market); description unchanged. e020, skill named: 3/3 vs 0/3
+  without (3 runs each; favours the skill; its answers skipped laws outside the reference, e.g. COPPA).
 - v2.7.2 (2026-12-17): description rewritten to start from the report (issue, store review, crash, complaint) and load before reading code; activation on real reports, set C: 18/18 vs 13/18 before, negatives 0/10
 - v2.7.1 (2026-12-13): no skill change; installer fix (Claude Code); regression run 1: loaded in 2/12 installed
   runs with real bug reports (descriptive, harness not a default setup).

@@ -3,7 +3,12 @@
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
 ## Unreleased
-- **Market reference** (`references/markets.md`, plus one pointer line in `SKILL.md`): which markets, consent before tracking, data rights beyond account deletion, age signals, store account and listing fields per market. Each check says how to verify it and reports facts for legal review, never a legal conclusion. Sources are official pages read on 2026-11-23; those marked (Dec) were read again on 2026-12-23. Rules read only indirectly are marked. Not measured yet: eval `e020` has not been run, and it was written before this file from the same research, so it may favour the skill.
+
+## 2.8.0 - 2026-12-23
+Rules that depend on where the app is published. The skill's description is unchanged, so the 2.7.2 loading results still describe it; requests that only ask about countries or laws were not measured for loading.
+- **Market reference** (`references/markets.md`, plus one pointer line in `SKILL.md`): which markets, consent before tracking, data rights beyond account deletion, age signals, store account and listing fields per market. Each check says how to verify it and reports facts for legal review, never a legal conclusion. Sources are official pages read on 2026-11-23; those marked (Dec) were read again on 2026-12-23. The California age law was read only through a committee analysis, and the file says so.
+- **Eval `e020`** (`evals/results/2.8/`). Claude Code, Opus 5.5, 3 runs per condition, skill named, web off, protocol hashed before the runs, second model as judge: 3/3 with the skill (18/18 checks), 0/3 without (3/18). All six answers found the main problems; the difference is the device check, the Google Play deadline with its source, and keeping facts apart from legal questions. The eval comes from the same research as the reference and favours the skill; 3 runs is a direction, not a significant result.
+- **Known gap, found by that eval:** the answers with the skill did not mention COPPA, the UK Online Safety Act, Brazil's LGPD or US opt-out rules; all three answers without it did. The reference does not cover them yet.
 
 ## 2.7.2 - 2026-12-17
 The skill now loads on its own for real bug reports. Only the description changed; the method is the same.

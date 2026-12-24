@@ -60,6 +60,7 @@ References (read only the one you need, when you need it):
 - `references/backend.md` - endpoint checks, CDN/WAF, catalog sweep, ground-truth oracle scripts.
 - `references/device-testing.md` - tools, environment preflight, step loop, conditions, scenario catalogue, first-time user sweep, pitfalls.
 - `references/store.md` - App Store / Google Play rules confirmed on the official pages, each with how to verify it.
+- `references/markets.md` - rules that depend on where the app is published (consent, data rights, age signals, store fields per market); read it when markets are named or in mode E with several markets.
 - `references/telemetry.md` - production crash, ANR and error data.
 - `references/report.md` - finding and report format, audit log.
 - `references/autopsy.md` - production failure postmortem: exact build, symbolication, timeline, cause, why it was missed.

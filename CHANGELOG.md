@@ -3,6 +3,7 @@
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
 ## Unreleased
+- **Market reference** (`references/markets.md`, plus one pointer line in `SKILL.md`): which markets, consent before tracking, data rights beyond account deletion, age signals, store account and listing fields per market. Each check says how to verify it and reports facts for legal review, never a legal conclusion. Sources are official pages read on 2026-11-23; those marked (Dec) were read again on 2026-12-23. Rules read only indirectly are marked. Not measured yet: eval `e020` has not been run, and it was written before this file from the same research, so it may favour the skill.
 
 ## 2.7.2 - 2026-12-17
 The skill now loads on its own for real bug reports. Only the description changed; the method is the same.

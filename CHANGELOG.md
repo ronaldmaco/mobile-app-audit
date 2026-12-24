@@ -3,6 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
 ## Unreleased
+- Correction to the 2.7.1 results: in case I3, 3 of the 4 tests counted as broken by the run with the skill installed also fail with the project's real fix. The pass counts (5/12 and 4/12) do not change.
+- Protocol for the content round (`evals/protocols/content/`): 12 real bug reports, skill named vs no skill. Written before any run.
 
 ## 2.8.0 - 2026-12-23
 Rules that depend on where the app is published. The skill's description is unchanged, so the 2.7.2 loading results still describe it; requests that only ask about countries or laws were not measured for loading.

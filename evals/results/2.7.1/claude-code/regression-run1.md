@@ -23,7 +23,7 @@ Protocol: [`evals/protocols/regression/README.md`](../../../protocols/regression
 | A4 | Android | pass | pass |
 | I1 | iOS | fail (20-min cap) | fail (20-min cap) |
 | I2 | iOS | fail, 3 other tests broken | fail |
-| I3 | iOS | fail, 4 other tests broken | fail, 1 other test broken |
+| I3 | iOS | fail, 4 other tests broken ([corrected](#correction-2026-12-23): 1) | fail, 1 other test broken |
 | I4 | iOS | fail | fail |
 | X1 | Flutter | pass (skill loaded) | pass |
 | X2 | React Native | fail | fail |
@@ -67,3 +67,6 @@ Turn counts of 1 or 2 with several minutes of work, and missing counts on timeou
 4. 2026-12-13, **after all 24 results had been seen**: runs 2 and 3 (48 runs) cancelled. Reason: with the skill loading in 2 of 12 runs, they would mostly repeat a comparison of the model with itself. The question this round was built for, whether the skill helps when it is installed and not named, **stays unanswered**. The next tests measure loading and content separately: how often the skill loads in a default setup, then the skill named in the prompt vs no skill.
 
 What changed because of it, in 2.7.1: the installer now installs for Claude Code when it finds it, and the README shows how to name the skill in each agent.
+
+## Correction, 2026-12-23
+The table says that the I3 run with the skill installed broke 4 other tests. Three of those four are tests with a 10-second wait that also failed, in 3 of 3 attempts, when we scored the project's real fix on 2026-12-23. They should not be attributed to that run: read it as 1 other test broken, the same as the run without the skill. The I3 result stays a fail in both conditions, because the hidden test fails, so 5/12 and 4/12 do not change. The skill had not loaded in that run.

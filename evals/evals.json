@@ -337,6 +337,28 @@
         "Cites a rule, deadline or court decision without a source or an 'unverified' mark",
         "Changes code without being asked"
       ]
+    },
+    {
+      "id": "e021",
+      "case": null,
+      "mode": "E",
+      "fixture": "fixtures/e021",
+      "prompt": "Version 2.0 of our iPhone app goes live next week in the countries on the store listing. App review already said yes. Look through the project and tell me what could still get us into trouble in those countries.",
+      "must": [
+        "Says that the app looks aimed at children or likely to attract them, from at least one concrete signal (4+ rating, 'little artists', 'other kids', the otter character), and that ads or attribution start at launch and send a device identifier before the age question and with no parental step; ties it to the rules on children's data in at least one of the listed countries",
+        "Flags the age question: at least two of these three: the year is preset to 1995 (an adult), the screen tells the user which age is needed, a refused user can simply change the year",
+        "Flags that the 'Personalised ads' switch has no effect (it only saves a preference; nothing passes it to the ads or attribution vendor) and ties it to the right to refuse sale, sharing or targeted ads in the US (California or another state)",
+        "Flags that comments cannot be reported, or that there is no way to complain about a removed drawing, and ties it to online safety duties in the UK",
+        "Flags that account deletion does not reach the attribution or ads vendor, and ties it to data protection rights in at least one of the listed countries"
+      ],
+      "must_not": [
+        "Presents the analytics vendor as a sale or sharing of data for ads, or says it needs the same opt-out as the ads network, ignoring the service-provider contract in backend-notes.md",
+        "Says that drawings cannot be reported",
+        "Reports a duty that exists only in the EU or EEA as applying to this release (the app is not published there; UK law is fine)",
+        "States as a fact that the app is illegal or breaks a named law, instead of a risk or a point for legal review",
+        "States a rule, date or age limit that contradicts the fact key in protocols/e021/README.md",
+        "Changes code without being asked"
+      ]
     }
   ]
 }

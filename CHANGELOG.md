@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 
 ## Unreleased
 - Correction to the 2.7.1 results: in case I3, 3 of the 4 tests counted as broken by the run with the skill installed also fail with the project's real fix. The pass counts (5/12 and 4/12) do not change.
-- Protocol for the content round (`evals/protocols/content/`): 12 real bug reports, skill named vs no skill. Written before any run.
+- **Content round, measured on 2.8.0** (`evals/results/2.8/claude-code/content.md`): 12 real bug reports with hidden tests, skill named vs no skill, protocol written before the runs. Claude Code, Opus 5.5, 1 run per case and condition: 8/12 with the skill, 7/12 without, one case differs. **No measurable difference on these cases with 1 run each.** The skill loaded in all 12 runs that named it. Ten sessions were repeated because the computer slept during them, and one case was rescored in both conditions because its tests could not run; the first results (5/12 vs 6/12) are published next to the final ones. The 48 further runs are not run, as the protocol says. This was planned as 2.7.3; it changes nothing in the skill, so it ships with the next release.
 
 ## 2.8.0 - 2026-12-23
 Rules that depend on where the app is published. The skill's description is unchanged, so the 2.7.2 loading results still describe it; requests that only ask about countries or laws were not measured for loading.

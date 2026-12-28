@@ -35,6 +35,7 @@ Run each eval **without** the skill too, at least once per agent. The difference
 | 2.7.1 | Claude Code, Opus 5.5 | 5/12 (skill loaded in 2) | 4/12 | 12 real bug reports, hidden tests, 1 run each, descriptive; runs 2-3 cancelled after the results were seen. [Details and limits](results/2.7.1/claude-code/regression-run1.md) |
 | 2.7.2 | Claude Code, Opus 5.5 | Loads: 18/18 reports, 0/10 negatives (set C) | 2.7.1 description: 13/18 reports (set C) | Activation on real GitHub reports and App Store reviews, skill installed and not named; 3 runs per prompt; protocol hashed before the runs. [Details](results/2.7.2/claude-code/activation.md) |
 | 2.8.0 | Claude Code, Opus 5.5 | 3/3 runs (18/18 checks) | 0/3 runs (3/18 checks) | e020 (rules by market). Skill named, web off, 3 runs each, protocol hashed before the runs; not significant and favours the skill. Its answers left out laws outside the reference (COPPA and others). [Details and limits](results/2.8/claude-code/e020.md) |
+| 2.8.0 | Claude Code, Opus 5.5 | 8/12 (skill named, loaded in 12) | 7/12 | The 12 real bug reports of 2.7.1, hidden tests, 1 run each: no measurable difference. 10 sessions repeated after the computer slept, one case rescored; first results 5/12 vs 6/12. [Details and limits](results/2.8/claude-code/content.md) |
 
 ## Adding an eval
 Every new case in `cases/` should get one: a fixture that reproduces it in as few lines as possible, the user's words as the prompt, and must / must_not items that a reviewer can check without guessing.

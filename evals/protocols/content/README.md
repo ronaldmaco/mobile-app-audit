@@ -50,3 +50,5 @@ No better / worse claim comes from stage 1. A claim needs 3 runs per case and th
 - 1 run per case, one agent and model. 6 of the 12 hidden tests were written by the maintainer's agent; a correct fix by another route may fail them. The model may have seen these open-source fixes in training; the same holds for both conditions.
 
 `harness.sha256` holds the hashes of the scripts and baselines (kept private, outside this repository).
+
+Result: [`../../results/2.8/claude-code/content.md`](../../results/2.8/claude-code/content.md).

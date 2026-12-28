@@ -101,6 +101,9 @@ A finding only when biometrics protect a secret or a server action.
 
 ## Privacy and consent (keep)
 - Every consent switch (analytics, ads, personalisation) is wired to every SDK it governs, reverts on a failed save, and logout resets SDK identities (`cases/005`).
+- Default of each switch: trace the value a new account is created with, in **every** sign-up path (onboarding, sign-up form, social login), and compare it with what that screen tells the user. On without being told, or two paths that disagree, is a finding.
+- What opt-out, logout reset and account deletion really do: read the SDK's source at the version in the lockfile, not its latest docs. A local reset can leave the profile at the vendor; opt-out may or may not survive logout and restart. Also note what identifies the user there (email, name, internal id).
+- Opening the terms or the privacy policy never changes the acceptance box: tap each link with the box off and on.
 - Per-user caches live in a non-backed-up location (iOS `Caches`, Android `cacheDir`), never store write responses, and are cleared on logout.
 - Permissions asked only when needed, with purpose strings; collected data matches the privacy manifest and Data safety form (`references/store.md`).
 

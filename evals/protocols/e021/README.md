@@ -1,6 +1,8 @@
 # e021 protocol: children, ad opt-out and user content by market
 
-Written on 2026-12-24, before any run of e021. **Not run yet, and this design is a proposal the maintainer has not approved.** Changed on 2026-12-28, before any run: it had 9 sessions. `frozen.sha256` covers the criteria and the fixture. The skill is hashed in a second file right before the runs, because the 2.8.1 text may still change (two UK pages are unread).
+Written on 2026-12-24, before any run of e021. **Not run yet, and this design is a proposal the maintainer has not approved.** Changed on 2026-12-28, before any run: it had 9 sessions. `frozen.sha256` covers the criteria and the fixture. The skill is hashed in a second file right before the runs, because the text may still change (two UK pages are unread).
+
+**Update, 2026-12-28:** 2.8.1 was released without this run. The text was compared with its sources and used on one real app instead (see the CHANGELOG). A run on a fixture written for the text would most likely pass and say little, so e021 is kept for when an answer would change something. Below, "before the release" and "does not ship" describe the earlier plan.
 
 - **Question:** the 2.8.0 eval showed that answers with the skill skipped laws outside its reference. With the 2.8.1 text, does the skill raise those duties, without adding false alarms?
 - **Before any run:** every statement in `references/markets.md` is checked against its official source. This eval cannot catch a legal error shared by the text and the criteria, because both come from the same research.

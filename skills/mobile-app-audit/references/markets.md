@@ -32,9 +32,9 @@ Brazil works differently: the LGPD has ten legal bases and consent is only one (
 **Rule.** Store rules cover deleting the *account*. Laws also cover access requests, data held without an account, and copies sent to others: GDPR arts. 12(3), 15, 17, 19 (eur-lex.europa.eu) and, in California, CCPA 1798.105 and 1798.130 (cppa.ca.gov). Brazil: LGPD art. 18 gives access, deletion of data processed by consent, and the list of who received the data; art. 18 §6 makes the company pass deletions on to them, unless that is impossible or takes disproportionate effort; art. 41 asks for a published data protection contact, with possible exemptions (planalto.gov.br, Dec).
 
 **Verify**
-- Follow the deletion path from the button to the server job. List every vendor that received user data and look for its deletion or reset call. No call and no server job = finding: "deletion stops at our server".
+- Follow the deletion path from the button to the server job (what each SDK call deletes: `references/security.md`, Privacy and consent). List every vendor that received user data and look for its deletion or reset call. No call and no server job = finding: "deletion stops at our server".
 - Data without an account (device or analytics ids): is there any way to ask for its deletion?
-- Privacy policy: opens from the app and the listing, logged out, and names a channel for access and deletion requests.
+- Privacy policy: opens from the app and the listing, logged out, and names a channel for access and deletion requests. Compare the vendors in the code with the recipients it names: a notice gives "the recipients or categories of recipients" (UK GDPR art. 13(1)(e), legislation.gov.uk, Dec), so a category can be enough. Report which vendors, and whether the app itself, are not covered.
 - Company outside the EU or UK: does the policy name a local representative (GDPR art. 27)? There are exemptions, so report only the fact.
 
 Response deadlines (GDPR one month and CCPA 45 days, both extendable; LGPD 15 days for a full access answer) are information for the owner; the app cannot show them. Passing the store's deletion rule does not close this check, and failing this check does not mean the store rule fails: report them apart.

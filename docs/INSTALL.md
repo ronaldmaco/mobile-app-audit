@@ -38,6 +38,14 @@ For one repository only, shared with your team through git: `scripts/install.sh 
 
 Folder names and paths come from each agent's official docs as of November 2026. Agents change quickly; if a skill does not show up, check the agent's docs and restart it.
 
+## Other ways to install
+
+**Claude Code, manual copy.** Copy `skills/mobile-app-audit/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). Keep only **one** installed copy: a manual copy and the plugin share a name, and an outdated copy can load instead of the latest one.
+
+**Claude.ai / Claude desktop.** Zip the folder `skills/mobile-app-audit/` (the one that contains `SKILL.md`) and upload it in **Settings → Capabilities → Skills**.
+
+**skills CLI (any agent).** `npx skills add ronaldmaco/mobile-app-audit`. It is a third-party installer: it asks which agents to install for and whether to install for the project or globally, and may offer an unrelated extra skill (you can answer no). Keep only one installed copy. Another project's skill is also named `mobile-app-audit`; see "Same name, different skill" [above](#per-agent) before installing both.
+
 ## What the skill needs from the agent
 
 | Capability | Needed? | Used for |

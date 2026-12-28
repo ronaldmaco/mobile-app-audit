@@ -1,39 +1,36 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="mobile-app-audit: prove the bug, prove the fix, on the build your users actually run" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.svg">
+    <img src="assets/banner-day.svg" alt="mobile-app-audit: prove the bug, prove the fix, on the build your users actually run. The drawing is an impact map: one cell is the reported bug, two more are broken by the same cause, one was not tested and the rest work" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.8.1-22c55e" alt="Version 2.8.1"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-supported-0ea5e9" alt="iOS, Android, Flutter, React Native">
-  <a href="#-compatibility"><img src="https://img.shields.io/badge/Agent%20Skills%20format-validated%20on%20Claude%20Code-d97757" alt="Agent Skills format, validated on Claude Code"></a>
-  <a href="evals/results/2.6.2/claude-code/summary.md"><img src="https://img.shields.io/badge/head--to--head%20%282.6.2%29-no%20measurable%20advantage%20%C2%B7%203%20runs%20each-64748b" alt="Head-to-head 2.6.2: no measurable advantage, 3 runs each"></a>
-  <a href="evals/results/2.8/claude-code/content.md"><img src="https://img.shields.io/badge/real%20bugs%2C%20skill%20named%20%282.8%29-8%2F12%20vs%207%2F12%20%C2%B7%201%20run%20each%20%C2%B7%20no%20measurable%20difference-64748b" alt="Real bugs, skill named (2.8): 8/12 vs 7/12 without, 1 run each, no measurable difference"></a>
-  <a href="evals/results/2.7.2/claude-code/activation.md"><img src="https://img.shields.io/badge/loads%20on%20real%20reports%20%282.7.2%29-18%2F18%20vs%2013%2F18%20before%20%C2%B7%20negatives%200%2F10%20%C2%B7%203%20runs%20each-8b5cf6" alt="Loads on real reports (2.7.2): 18/18 vs 13/18 before, negatives 0/10, 3 runs each"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.8.1-0f766e" alt="Version 2.8.1"></a>
+  <a href="#compatibility"><img src="https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-475569" alt="Platforms: iOS, Android, Flutter, React Native"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="MIT license"></a>
   <a href="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml"><img src="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml/badge.svg" alt="Anonymisation check"></a>
 </p>
 
 <p align="center">
-  <b>An evidence-based QA skill for AI coding agents.</b> It follows the open Agent Skills format and is validated on Claude Code; see the <a href="#-compatibility">Compatibility table</a> for other agents.<br>
-  It does not stop at "it seems to work": a finding is <b>Verified</b> when it is proven (reproduced, shown by a request, or traced to a concrete code trigger) and <b>Suspected</b> otherwise, and every fix is checked on the build your users actually run.
+  <b>An evidence-based QA skill for AI coding agents.</b><br>
+  It proves the bug, looks for what else the same cause broke, and checks the fix on the build your users actually run.
 </p>
 
 <p align="center">
-  <a href="#-quick-start">Quick start</a> ·
-  <a href="#-how-it-works">How it works</a> ·
-  <a href="#-what-you-get">Example report</a> ·
-  <a href="#-real-cases">Real cases</a> ·
-  <a href="#-roadmap">Roadmap</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-has-been-measured">What has been measured</a> ·
+  <a href="#roadmap">Roadmap</a>
 </p>
-
----
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: a bug report, reproduced on an iOS simulator, root cause with file and line, the smallest fix, and the impact map re-verified" width="100%">
   <br><sub>Real simulator run, only sped up, on a demo app with a planted bug (<a href="demo/">how it was made</a>). It shows the method, not a measured result.</sub>
 </p>
 
-## 🤔 The problem
+## The problem
 
 > *"We fixed that last week. Why are users still sending videos of it?"*
 
@@ -41,17 +38,7 @@ Usually the code is only part of the problem. The user is on an old build. The b
 
 Device tools such as mobile-mcp let an agent see and tap the phone. **This skill adds the judgement of a QA specialist:** what to check, how to prove it, and when a bug is really done.
 
-## ✨ What makes it different
-
-| | Typical AI review | mobile-app-audit |
-|---|---|---|
-| Findings | "This might cause an issue" | Each finding is **Verified** (reproduced, proven by a request, or traced to a concrete code trigger) or **Suspected** |
-| Fixes | Patch the reported case | Build an **impact map** (inputs × screens × states × data) and require every cell to pass |
-| Backend | Assumed correct | A **ground-truth oracle** compares the screen with the API for the same parameters |
-| "Done" | Code merged | **Delivered**: the fix is in the build, backend, cache and OTA channel that users actually get |
-| Design | May "improve" the UI | **Keeps the design.** Only loading, error and retry states are added |
-
-## 🚀 Quick start
+## Quick start
 
 **Claude Code (recommended)**
 ```
@@ -60,23 +47,13 @@ Device tools such as mobile-mcp let an agent see and tap the phone. **This skill
 ```
 Update later with `/plugin marketplace update mobile-app-audit`.
 
-<details>
-<summary><b>Other ways to install</b></summary>
-
-**Claude Code, manual copy.** Copy `skills/mobile-app-audit/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). Keep only **one** installed copy: a manual copy and the plugin share a name, and an outdated copy can load instead of the latest one.
-
-**Claude.ai / Claude desktop.** Zip the folder `skills/mobile-app-audit/` (the one that contains `SKILL.md`) and upload it in **Settings → Capabilities → Skills**.
-
-**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and other agents.** The skill follows the open [Agent Skills](https://agentskills.io) format. One command installs it for the agents it finds on your machine: `~/.claude/skills` if Claude Code is installed (Cursor and OpenCode read it too), and `~/.agents/skills` for Codex, Gemini CLI and Copilot:
+**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and other agents**
 ```bash
 git clone https://github.com/ronaldmaco/mobile-app-audit.git && mobile-app-audit/scripts/install.sh
 ```
-Folders for every agent, project installs and what the skill needs from the agent: [docs/INSTALL.md](docs/INSTALL.md).
+It installs the skill for the agents it finds on your machine. Manual copy, Claude.ai, the skills CLI and the folder of each agent: [docs/INSTALL.md](docs/INSTALL.md).
 
-**skills CLI (any agent).** `npx skills add ronaldmaco/mobile-app-audit`. It is a third-party installer: it asks which agents to install for and whether to install for the project or globally, and may offer an unrelated extra skill (you can answer no). Keep only one installed copy. Another project's skill is also named `mobile-app-audit`; see [docs/INSTALL.md](docs/INSTALL.md) before installing both.
-</details>
-
-**Then just ask, or name the skill to be sure.** Since 2.7.2, Claude Code loaded the skill on its own for 18 of 18 real bug reports and store reviews it had never seen, and for 0 of 10 tasks that were not app bugs (Opus 5.5, 3 runs each, one message per session; [details and limits](evals/results/2.7.2/claude-code/activation.md)). Other agents were not measured, and agents may still skip a skill when a request looks like a task they can do alone. Naming it makes sure it is used:
+**Then ask, naming the skill to be sure it is used.** Without the name, the agent decides on its own.
 
 | Agent | Start your message with |
 |---|---|
@@ -93,7 +70,21 @@ For example: `/mobile-app-audit Users say the app charges them twice when they p
 - *"Get the app ready for App Store review."*
 - *"We publish in the EU, Brazil and the US. What are we missing?"*
 
-## 🔍 How it works
+## What you get
+
+A report where you can tell what was proven, what is only suspected, and what could not be tested. Here is one finding from the [full example](examples/bug-verification-report.md):
+
+```
+[F1] [High] The venue filter is dropped for venues without events
+Status: Verified
+Cause: the day-1 fix removed id 0 from the request; with only unlinked venues
+       selected the list is empty, and the API reads an empty list as "any venue"
+Evidence: oracle row "as the app sends it" = 180 events, same titles as the user's screenshot
+Impact map: 8 rows checked, 3 failing, 1 not tested (no old build available)
+Delivery: app build 3.4.2 (1); CMS fix by the content team, no build needed
+```
+
+## How it works
 
 The agent picks the **smallest mode** that answers your question:
 
@@ -120,68 +111,59 @@ flowchart LR
     F -- not yet --> H["Report the<br/>exact state"]
 ```
 
-It covers code review, build health (lint, tests, release build), device testing under bad conditions (slow or lost network, app killed, other regions, old data), a first-time user sweep (impatient, skeptic, small screen and slow network, other language, breaker), backend and CDN checks, security (ranked checks based on OWASP MASVS, each with a way to verify it), measured performance, accessibility, production crashes and store rules confirmed on the official Apple and Google pages. When you name the countries you publish in, it also checks rules that depend on them (consent, data rights, age signals, store fields) and reports facts for legal review, not legal advice. Before a Critical or High finding, the agent writes down how it tried to prove itself wrong.
+**What makes it different**
 
-## 📄 What you get
+- **Findings:** each one is **Verified** (reproduced, proven by a request, or traced to a concrete code trigger) or **Suspected**.
+- **Fixes:** an **impact map** (inputs × screens × states × data), and every cell has to pass.
+- **Backend:** a **ground-truth oracle** compares the screen with the API for the same parameters.
+- **"Done" means delivered:** the fix is in the build, backend, cache and OTA channel that users actually get.
+- **Your design stays.** Only loading, error and retry states are added.
+- **Doubt first.** Before a Critical or High finding, the agent writes down how it tried to prove itself wrong.
 
-A report where you can tell what was proven, what is only suspected, and what could not be tested. Here is one finding from the [full example](examples/bug-verification-report.md):
+**What it covers**
 
-```
-[F1] [High] The venue filter is dropped for venues without events
-Status: Verified
-Cause: the day-1 fix removed id 0 from the request; with only unlinked venues
-       selected the list is empty, and the API reads an empty list as "any venue"
-Evidence: oracle row "as the app sends it" = 180 events, same titles as the user's screenshot
-Impact map: 8 rows checked, 3 failing, 1 not tested (no old build available)
-Delivery: app build 3.4.2 (1); CMS fix by the content team, no build needed
-```
+- **Code and build:** code review, lint, tests, release build.
+- **Device, under bad conditions:** slow or lost network, app killed, other regions, old data.
+- **A first-time user sweep:** impatient, skeptic, small screen and slow network, other language, breaker.
+- **Backend and CDN**, measured performance, accessibility and production crashes.
+- **Security:** ranked checks based on OWASP MASVS, each with a way to verify it.
+- **Store rules** confirmed on the official Apple and Google pages.
+- **Rules by country**, when you name where you publish: consent, data rights, ad opt-out, children's data, user content, age signals, store fields. It reports facts for legal review, not legal advice.
 
-## 🧪 Real cases
+## What has been measured
 
-The core method and the patterns come from real audits on iOS and Android. The security, store and future-risk references added in 2.6 come from official documentation and OWASP MASVS instead, and say so. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept.
+Claude Code with Opus 5.5 is the only agent measured. In short: it loads for real bug reports, and on real bugs we found **no measurable difference** against the model alone.
+
+| Test | Result | Limits |
+|---|---|---|
+| [Loads on its own](evals/results/2.7.2/claude-code/activation.md) for real bug reports and store reviews (2.7.2) | 18/18; with the 2.7.1 description, 13/18 | 3 runs per prompt. Near-miss tasks: 0/10 |
+| [Real bugs, hidden tests](evals/results/2.8/claude-code/content.md) (2.8) | 8/12 with the skill, 7/12 without | 1 run each. First results 5/12 vs 6/12, before repeats. Median run 9.8 vs 5.6 minutes |
+| [Next to other mobile QA skills](evals/results/2.6.2/claude-code/summary.md) and no skill, 3 tasks (2.6.2) | Passed every run with the skill and without any | 3 runs each. No measurable advantage |
+| [Evals from our own cases](evals/README.md#results) (2.2 to 2.8) | With: 8/8, 5/5, 4/4, 2/3, 3/3. Without: 5/8, 5/5, 2/4, 0/3, 0/3 | They favour the skill. Most are 1 run each |
+
+The rules added in 2.8.1 are not measured yet. What each result means, with its limits: [evals/README.md](evals/README.md#what-the-results-show). If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
+
+## Real cases
+
+The core method comes from real audits on iOS and Android. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept. Three of the 12:
 
 | # | Case | What it taught the skill |
 |---|---|---|
 | [001](cases/001-dropped-filter-returns-everything.md) | A filter fix made the list ignore the filter | Impact map, ground-truth oracle, "never hide the user's input" |
-| [002](cases/002-write-used-as-read.md) | The profile was "read" with an empty PUT | Reads must use read methods |
-| [003](cases/003-valid-preferences-empty-home.md) | Valid preferences, empty Home | Combination sweep; the right result for empty data depends on the screen |
-| [004](cases/004-sdk-lifecycle-launch-crash.md) | The app did not launch with the new SDK | Launch with the submission toolchain before you submit |
 | [005](cases/005-analytics-switch-and-logout-leaks.md) | Analytics off, still tracked; logout kept the user | Consent must reach every SDK; where caches live |
-| [006](cases/006-same-crash-in-sibling-apps.md) | The same crash in two sibling apps | Unpaired system events; sibling check |
-| [007](cases/007-silent-failures-and-late-images.md) | Endless spinners, 4xx as success, wrong images | Status codes, cell reuse races |
 | [008](cases/008-fixes-never-reached-the-other-platform.md) | The iOS fixes never reached Android | A cheap sibling check, platform by platform |
-| [009](cases/009-loading-flag-never-reset.md) | A loading flag that never resets | Clear in-flight flags on every outcome |
-| [010](cases/010-errors-without-body-and-cache-as-success.md) | Offline errors vanish; failed writes "succeed" from cache | Transport errors and cache fallbacks |
-| [011](cases/011-random-getter.md) | The card opens a different item than it shows | Non-deterministic getters, empty `random()` |
-| [012](cases/012-shared-enum-mutated.md) | Analytics context leaks between screens | Mutable shared constants |
 
-The cases are also an **[eval set](evals/)**: each one has a prompt, a small fixture, and a list of what the answer must and must not do, so every release can be measured. Run it with and without the skill to see what the skill adds.
+[See all the cases](cases/README.md). They are also an [eval set](evals/README.md), so every release can be measured.
 
-### What the evals show today
+## Compatibility
 
-Claude Code with Opus 5.5 is the only agent measured. Each line links to its runs, model and limits.
-
-- **It loads when it should (2.7.2).** We installed it as a plugin and did not name it. It loaded for 18 of 18 real GitHub bug reports and App Store reviews from open-source apps it had never seen. The 2.7.1 description loaded for 13 of 18. It loaded for 0 of 10 near-miss tasks in the same repositories. 3 runs per prompt; protocol hashed before the runs. [Details](evals/results/2.7.2/claude-code/activation.md)
-- **The model is strong without it.** We compared this skill with other mobile QA skills and with no skill, on three tasks (2.6.2). No skill showed a measurable advantage: without any skill the model passed every run. [Details](evals/results/2.6.2/claude-code/summary.md)
-- **Real bugs with hidden tests (2.8).** 12 real bug reports, 1 run each: 8/12 passed with the skill named, 7/12 without any skill. One case differs, so there is no measurable difference on these cases. The median run took longer with the skill (9.8 against 5.6 minutes). Ten sessions had to be repeated and one case rescored; the first results, 5/12 against 6/12, are in the details. [Details](evals/results/2.8/claude-code/content.md). An earlier run of the same cases, without naming the skill, loaded it in only 2 of 12 ([2.7.1](evals/results/2.7.1/claude-code/regression-run1.md)).
-- **Rules by market (2.8).** On one fixture, with the skill named: 3/3 runs passed, 0/3 without it. All six answers found the main problems; only those with the skill gave the device check and the Google Play deadline with its source. The eval favours the skill, and it also showed a gap: the answers with the skill left out laws the reference does not cover, such as COPPA, that the answers without it raised. 2.8.1 adds those laws; that new text is not measured yet. [Details](evals/results/2.8/claude-code/e020.md)
-- **The evals built from our own cases favour the skill.** These are e001-e020, built from the cases in this repo or written alongside the references they test. With the skill: 8/8 (2.2.0), 4/4 (2.6.0), 2/3 (e019) and 3/3 (e020). Without it: 5/8, 2/4, 0/3 and 0/3. Most of these are 1 run each. The Android evals pass both ways (5/5). The differences are method: impact map, verification of server and screen, and a dated source for each future risk.
-
-Every result, with its version and limits: [evals/README.md](evals/README.md#results).
-
-**How we report results.** Every number here links to a results file with its runs, model and limits. Results where the skill adds nothing (Android 5/5 with and without it, e014 at the ceiling, the 2.6.2 head-to-head, the 12 real bugs) are published like the rest, and where an eval favours the skill, the results say so. If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
-
-## 🔌 Compatibility
-
-| Agent | Install | Status |
-|---|---|---|
-| Claude Code | plugin or `~/.claude/skills` | ✅ Real audits + [evals](evals/README.md#results), loading measured on real reports (2.7.2) |
-| Claude.ai / Claude desktop | skill upload | ✅ |
-| OpenCode | `~/.claude/skills` or `~/.agents/skills` | 🟡 Finds the skill; full eval run not completed yet |
-| Gemini CLI | `~/.gemini/skills` | 🟡 Ran one eval; the skill did not activate in that run |
-| Codex, Cursor, GitHub Copilot | `~/.agents/skills`, `~/.copilot/skills` | ⚪ Same skill format, not run yet |
-
-The skill only needs file reading and a shell; device tools are optional. See [docs/INSTALL.md](docs/INSTALL.md).
+| Agent | Status |
+|---|---|
+| Claude Code | ✅ Real audits + [evals](evals/README.md#results), loading measured on real reports (2.7.2) |
+| Claude.ai / Claude desktop | ✅ |
+| OpenCode | 🟡 Finds the skill; full eval run not completed yet |
+| Gemini CLI | 🟡 Ran one eval; the skill did not activate in that run |
+| Codex, Cursor, GitHub Copilot | ⚪ Same skill format, not run yet |
 
 | Stack | Status |
 |---|---|
@@ -190,36 +172,36 @@ The skill only needs file reading and a shell; device tools are optional. See [d
 | Flutter, React Native / Expo | ✔️ Covered by the checklist; real bug reports from open-source Flutter and React Native apps used in the [2.7.1](evals/results/2.7.1/claude-code/regression-run1.md) and [2.7.2](evals/results/2.7.2/claude-code/activation.md) tests, no real audit yet |
 | Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned for 2.10 |
 
-## 🧭 Roadmap
+The skill follows the open [Agent Skills](https://agentskills.io) format. It only needs file reading and a shell; device tools are optional.
 
-- [x] **2.1** Impact map, ground-truth oracle, lighter core with references loaded on demand
-- [x] **2.2** Seven anonymised real cases, eval set, example report, anonymisation check in CI
-- [x] **2.3 Any agent:** tools described by what they do, installer for any agent, `AGENTS.md`, per-agent install guide and compatibility results
-- [x] **2.4 Android:** five real Android cases (Kotlin, legacy Java), Kotlin evals, sibling check method across platforms
-- [x] **2.5 Trigger:** the skill loads for reported mobile bugs, trigger eval in `evals/triggers.json`, e014 eval hardened and piloted (ceiling reached; kept as a regression check)
-- [x] **2.6 Audit depth:** autopsy and future-risk modes, first-time user sweep, build health gates, measured performance, a security reference and store rules confirmed on the official pages (each check with a way to verify it), evals e015-e018, a demo GIF from a real simulator run
-- [x] **2.6.1 Next to neighbours:** which skill loads when mobile-mcp and agent-device skills are installed too ([results](evals/results/2.6.0/claude-code/coinstall.md)); a security review request loaded no skill, fixed in the description and re-measured; license and version in the skill's own metadata
-- [x] **2.6.2 Head-to-head:** against other mobile QA skills and no skill on the same tasks; no measurable advantage with these fixtures ([results](evals/results/2.6.2/claude-code/summary.md))
-- [x] **2.7 Background mid-save:** eval e019 from a public suggestion, 2/3 with the skill vs 0/3 without, 3 runs each ([results](evals/results/2.7/claude-code/e019.md))
-- [x] **2.7.1 Real bugs, run 1:** 12 real bug reports from open-source apps; the skill loaded in 2 of 12 runs, so the round makes no claim ([results](evals/results/2.7.1/claude-code/regression-run1.md)); installer fixed for Claude Code; how to name the skill in each agent
-- [x] **2.7.2 Loading:** the description rewritten so the skill loads on real bug reports and store reviews: 18/18 vs 13/18 before on a sealed set, 0/10 near-miss negatives ([results](evals/results/2.7.2/claude-code/activation.md))
-- [x] **2.8 Markets:** checks for rules that depend on where an app is published (consent before tracking, data rights, age signals, store fields per market), each with its official source; eval e020: 3/3 with the skill named vs 0/3 without, 3 runs each, favours the skill ([results](evals/results/2.8/claude-code/e020.md))
-- [x] **Content, measured on 2.8:** 12 real bug reports, the skill named vs no skill, 1 run each: 8/12 vs 7/12, no measurable difference ([results](evals/results/2.8/claude-code/content.md))
-- [x] **2.8.1 Missing laws:** ad opt-out (California), children's data (US, UK, Brazil), user content (UK) and Brazil's data law, each compared with its official source; four privacy checks from a review of a real app. Not measured: eval e021 is written, not run ([changelog](CHANGELOG.md))
+## Roadmap
+
 - [ ] **2.9 Flows:** OTP and 2FA, social login and passkeys, magic links, payments and subscriptions, onboarding and permissions, offline sync, uploads, forced update
 - [ ] **2.10 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals
 - [ ] **2.11 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin
 - [ ] A Maestro flow for every verified bug, so the scenario runs in CI
 - [ ] Spec conformance, data correctness (calculations, time zones, sync), architecture review
 
-## 🤝 Contributing
+What each version added: [finished versions](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+
+## Read more
+
+| To know | Read |
+|---|---|
+| How a full report looks | [Example report](examples/bug-verification-report.md) |
+| How to install it in each agent | [Install guide](docs/INSTALL.md) |
+| How it is measured, and every result | [Evals](evals/README.md) |
+| How the demo was made | [Demo](demo/README.md) |
+| How the images are drawn | [Visual style](docs/STYLE.md) |
+
+## Contributing
 
 Real cases make this auditor sharper. When the skill misses something, open a **[Case report](.github/ISSUE_TEMPLATE/case-report.md)**. Before you share anything from a private app, read the anonymisation rules in [CONTRIBUTING.md](CONTRIBUTING.md#anonymise-everything).
 
-## 👤 Author
+## Author
 
 Created and maintained by **[Ronald Maco](https://github.com/ronaldmaco)**. The cases and the judgement behind the method come from his audits of real mobile apps; he decides what goes in and reviews every change. He uses [Claude Code](https://claude.com/claude-code) to automate parts of the work (running evals, checks, drafts) and as support.
 
-## 📜 License
+## License
 
 [MIT](LICENSE) © 2026 Ronald Maco

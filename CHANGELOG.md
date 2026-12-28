@@ -2,6 +2,9 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased
+- README shorter and reordered, with a new banner that follows the reader's theme ([docs/STYLE.md](docs/STYLE.md)). The explanation of the results moved to `evals/README.md`, the table of cases to `cases/README.md`, the finished versions to `docs/ROADMAP.md` and other ways to install to `docs/INSTALL.md`. No result, figure or limit changed; the skill did not change.
+
 ## 2.8.1 - 2026-12-28
 The laws that the 2.8.0 eval showed missing, and four privacy checks that a review of a real app showed missing. The skill's description is unchanged. **The new text is not measured:** eval `e021` is written and was not run.
 - **`references/markets.md`:** new sections on opting out of data sale and ad sharing (California), children's data (COPPA, UK, Brazil) and apps where users see each other's content (UK Online Safety Act); Brazil's LGPD added to consent and data rights. `SKILL.md` names the new topics in its pointer line.

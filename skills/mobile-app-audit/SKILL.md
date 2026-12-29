@@ -18,29 +18,7 @@ Maintainer notes
   description unchanged. Not measured (e021 written, not run).
 - v2.8.0 (2026-12-23): references/markets.md (rules by market); description unchanged. e020, skill named: 3/3 vs 0/3
   without (3 runs each; favours the skill; its answers skipped laws outside the reference, e.g. COPPA).
-- v2.7.2 (2026-12-17): description rewritten to start from the report (issue, store review, crash, complaint) and load before reading code; activation on real reports, set C: 18/18 vs 13/18 before, negatives 0/10
-- v2.7.1 (2026-12-13): no skill change; installer fix (Claude Code); regression run 1: loaded in 2/12 installed
-  runs with real bug reports (descriptive, harness not a default setup).
-- v2.7.0 (2026-12-13): no skill change; eval e019 (background while a save is in flight): 2/3 with, 0/3 without
-  (3 runs each; criteria written after the device condition, may favour the skill).
-- v2.6.2 (2026-11-18): device condition "background while a request is in flight" in device-testing.md;
-  head-to-head vs other mobile QA skills and no skill: no measurable advantage (evals/results/2.6.2).
-- v2.6.1 (2026-11-17): license and metadata in frontmatter; description also names a security review (co-install probe: a security review request loaded
-  no skill, 0/3). Second probe: 3/3 on it, 9/9 on 3 new security prompts, 0/21 should-not.
-- v2.6.0 (2026-11-17): modes F (autopsy) and G (future risk); references security.md, store.md (rules read
-  on official pages), telemetry.md, autopsy.md, future-risk.md; build health gates, measured performance,
-  refute pass, first-time user sweep. Evals e015-e018: 4/4 with, 2/4 without (1 run each; favour the skill).
-  Description unchanged (trigger not re-measured).
-- v2.5.0 (2026-11-12): description also covers user/tester/reviewer reports of wrong, intermittent or still-failing behaviour; trigger eval 8/8 should, 0/6 should not (1 run each; 2.4.1: 6/8, 0/6).
-- v2.4.1 (2026-11-11): README and version metadata only (honest claims on findings, evals and agents); skill unchanged.
-- v2.4: sibling check method, Android patterns from cases 008-012.
-- v2.3 (2026-11-06): agent-neutral wording (tools by capability, work folder), install for any agent.
-- v2.2 (2026-11-06): cases 002-007, evals/, example report; patterns and checks from those cases.
-- v2.1 (2026-11-05): core file + references loaded on demand (token economy); impact map, ground-truth
-  oracle, backend catalog sweep, fix review gate, environment preflight, new patterns from a real case
-  (a fix that dropped id 0 filters made the API ignore the filter). See cases/.
-- v2 (2026-11-04): single file with modes, verification loop, delivery check, security, performance.
-- v1: static checklist, backend checks, device testing, store review.
+- Older versions: CHANGELOG.md in the repository.
 - Revert: check out the previous tag/commit of https://github.com/ronaldmaco/mobile-app-audit.
 -->
 
@@ -52,7 +30,7 @@ Say which mode you use. Do not run a full audit when a targeted one answers the 
 |---|---|---|
 | **A. Bug verification** | A user reported a bug, sent videos/screenshots, or a fix "did not work" | Section 2 (all of it) |
 | **B. Fix verification** | Someone says a bug is fixed | 2.3, 2.5 to 2.10 |
-| **C. Targeted audit** | One area (login, filters, payments, push...) | Inventory of that area + `references/checklist.md` for it + 2.4 impact map per finding |
+| **C. Targeted audit** | One area (login, filters, payments, push...) | Inventory of that area + `references/checklist.md` for it (+ `references/flows.md` for the flows it lists) + 2.4 impact map per finding |
 | **D. Full audit** | Before a release, new codebase, "make sure the app has no bugs" | Everything, in order, including the first-time user sweep (`references/device-testing.md`) and mode G |
 | **E. Store readiness** | Before submission or after a rejection | `references/store.md` + backend checks from the review region |
 | **F. Autopsy** | Something already failed in production (crash, ANR, incident, broken release): how, when, why it was missed | `references/autopsy.md`, then 2.4 to 2.10 for the fix |
@@ -65,6 +43,7 @@ References (read only the one you need, when you need it):
 - `references/device-testing.md` - tools, environment preflight, step loop, conditions, scenario catalogue, first-time user sweep, pitfalls.
 - `references/store.md` - App Store / Google Play rules confirmed on the official pages, each with how to verify it.
 - `references/markets.md` - rules that depend on where the app is published (consent, data rights, ad opt-out, children, user content, age signals, store fields per market); read it when markets are named or in mode E with several markets.
+- `references/flows.md` - payments and subscriptions, codes and 2FA, social login, passkeys, magic links, account deletion, forced update, offline changes, uploads, permissions; read only the section you need.
 - `references/telemetry.md` - production crash, ANR and error data.
 - `references/report.md` - finding and report format, audit log.
 - `references/autopsy.md` - production failure postmortem: exact build, symbolication, timeline, cause, why it was missed.

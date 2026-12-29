@@ -28,6 +28,7 @@ Run the project's own checks before reading code. Record each command, its exit 
 - After a lifecycle migration (e.g. UIScene), every URL entry point (deep links, social login callbacks, push) is retested cold and warm.
 
 ## Authentication and session
+Codes, 2FA, social login, passkeys, magic links: also `references/flows.md` section 2.
 - Login, sign up, forgot and reset show the server's error in friendly words; success never shown on an error body.
 - Public auth routes do not send a stale token.
 - Session survives kill, reboot and locked device (keychain after first unlock; Android keystore).
@@ -61,7 +62,7 @@ Run the project's own checks before reading code. Record each command, its exit 
 - On failure: friendly message, input kept, retry possible, optimistic UI reverted.
 - Validation matches the server.
 - Toggles/likes match server state after restart and on other screens.
-- Purchases: receipt validation, restore, pending/deferred states, entitlement refresh.
+- Purchases: receipt validation, restore, pending/deferred states, entitlement refresh (how to check each payment: `references/flows.md` section 1).
 
 ## Lists, search, filters, pagination
 - Loading, empty, error and end-of-list states exist and are distinct.

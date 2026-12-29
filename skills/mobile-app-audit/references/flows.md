@@ -48,7 +48,7 @@ Bank page, store sheet, login provider, email, SMS, permission prompt. For each:
 - iOS `textContentType = .oneTimeCode` on a standard field (with a custom input view, iOS cannot offer the code). (S; the real SMS: real)
 
 **Social login**
-- **The server checks who it is.** Follow the login request: it must carry the provider's ID token, and the server must verify its signature, audience and expiry. A request with only an email or user id could let anyone in as someone else: Verified in the app, Suspected until the server code or a test-account request shows it. (S + net)
+- **The server checks who it is.** Follow the login request: it must carry a token issued by the provider, and the server must verify it (an ID token: signature, audience, expiry). A request with only an email or user id could let anyone in as someone else: Verified in the app, Suspected until the server code or a test-account request shows it. (S + net)
 - Sign up with email, then use a social login with the same address, and the reverse: one account, linked only after proving ownership of the email. (D + net)
 - Sign in with Apple gives the name only the first time. Trace it from the credential to the request: sent, and kept if the first save fails? (S + D)
 - Email to private relay addresses arrives only from registered senders with SPF. (S)

@@ -2,11 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## Unreleased
-- **New reference `references/flows.md`** (planned for 2.9), ordered by harm to the user: payments and store purchases, codes and 2FA, social login, passkeys, magic links, account deletion with a subscription, forced update, offline changes and uploads, permissions. Each check says where it can run (code, simulator, request, store test account, physical device). Platform rules come from official Apple and Google pages read on 2026-12-29, listed in the file. **Not measured.** A second agent reviewed the plan before it was written, not the final text.
+## 2.9.0 - 2026-12-29
+How to check the flows that cost the user money, access or data. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured.**
+- **New reference `references/flows.md`**, ordered by harm to the user: payments and store purchases, codes and 2FA, social login, passkeys, magic links, account deletion with a subscription, forced update, offline changes and uploads, permissions. Each check says where it can run (code, simulator, request, store test account, physical device). Platform rules come from official Apple and Google pages read on 2026-12-29, listed in the file. A second agent reviewed the plan before it was written, not the final text.
 - **Used on one real iOS app**, code only: no device, no request to its server, and by the same agent that wrote the text. Exercised: store purchases through an SDK, social login, account deletion, forced update, permissions. Not exercised: card or bank payments, Google Play, codes and 2FA, passkeys, magic links, offline queues, interrupted uploads. It led to five corrections; the main one: the first version tested the update gate with a single pair of version numbers, which a broken comparison passes.
 - `SKILL.md` and `references/checklist.md` point to it. The maintainer notes of 2.7.2 and earlier were removed from `SKILL.md`; those versions are in this changelog. The skill's description is unchanged.
-- README shorter and reordered, with a new banner that follows the reader's theme ([docs/STYLE.md](docs/STYLE.md)). The explanation of the results moved to `evals/README.md`, the table of cases to `cases/README.md`, the finished versions to `docs/ROADMAP.md` and other ways to install to `docs/INSTALL.md`. No result, figure or limit changed; the skill did not change.
+- Onboarding was in the 2.9 plan and is not in the new reference: the first-time user sweep in `references/device-testing.md` has covered it since 2.6.
+- README shorter and reordered, with a new banner that follows the reader's theme ([docs/STYLE.md](docs/STYLE.md)). The explanation of the results moved to `evals/README.md`, the table of cases to `cases/README.md`, the finished versions to `docs/ROADMAP.md` and other ways to install to `docs/INSTALL.md`. No result, figure or limit changed.
 
 ## 2.8.1 - 2026-12-28
 The laws that the 2.8.0 eval showed missing, and four privacy checks that a review of a real app showed missing. The skill's description is unchanged. **The new text is not measured:** eval `e021` is written and was not run.

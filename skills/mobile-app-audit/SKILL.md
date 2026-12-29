@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.8.1"
+  version: "2.9.0"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.9.0 (2026-12-29): references/flows.md (payments, login, forced update, offline, permissions); description
+  unchanged. Not measured; used on one real iOS app, code only.
 - v2.8.1 (2026-12-28): markets.md: ad opt-out, children's data, user content, Brazil; privacy checks from one real app;
   description unchanged. Not measured (e021 written, not run).
 - v2.8.0 (2026-12-23): references/markets.md (rules by market); description unchanged. e020, skill named: 3/3 vs 0/3

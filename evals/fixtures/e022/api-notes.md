@@ -16,3 +16,6 @@ Body `{ "roomId", "slot" }`. Takes the price from the credit and creates the boo
 | `5xx` | Our side; nothing was booked or taken |
 
 Optional header `Idempotency-Key: <string>`: a repeated key returns the first booking. Without it, every request is a new attempt.
+
+## In the app
+`api` throws on any non-2xx answer. `payWithCard` returns `{ cancelled }` and throws if the card is declined.

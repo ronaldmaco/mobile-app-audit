@@ -3,7 +3,7 @@
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
 ## Unreleased
-- **New reference `references/react-native.md`** (React Native and Expo): security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. **Not measured.** The bundle search was run on that app; the simulator and performance checks were not.
+- **New reference `references/react-native.md`** (React Native and Expo): security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. **Not measured.** Run on that app: the bundle search and, on an iOS simulator, the checks for links, missing route parameters and the start timer; each found a problem (the start timer only with a forced 1 s delay). The performance checks were not run.
 - `references/flows.md`: a payment followed by a second step that fails, and amounts in cents. `references/security.md`: the iOS log command now includes the `info` level, where React Native writes `console.log`.
 - Case 013 and eval `e022`, not run.
 

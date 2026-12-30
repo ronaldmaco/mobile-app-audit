@@ -4,16 +4,16 @@ import { payWithCard } from "./cardSheet";
 import { showBanner } from "./banner";
 import { goTo } from "./navigation";
 
-type Booking = { roomId: string; slot: string; price: number };
+type Booking = { roomId: string; slot: string; priceCents: number };
 
-export function useRoomBooking(booking: Booking, credit: number) {
+export function useRoomBooking(booking: Booking, creditCents: number) {
   const [busy, setBusy] = useState(false);
 
   const payAndBook = async () => {
     setBusy(true);
     try {
       const { sheetSecret } = await api.post("/credit/top-ups", {
-        cents: Math.round(booking.price * 100),
+        cents: booking.priceCents,
       });
       const result = await payWithCard(sheetSecret);
       if (result.cancelled) return;
@@ -34,7 +34,7 @@ export function useRoomBooking(booking: Booking, credit: number) {
 
   const onConfirm = (useCard: boolean) => {
     if (useCard) return payAndBook();
-    if (credit >= booking.price) return bookRoom();
+    if (creditCents >= booking.priceCents) return bookRoom();
     showBanner("Not enough credit", "Add credit to book this room.");
   };
 

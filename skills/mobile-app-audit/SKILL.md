@@ -49,6 +49,7 @@ References (read only the one you need, when you need it):
 - `references/markets.md` - rules that depend on where the app is published (consent, data rights, ad opt-out, children, user content, age signals, store fields per market); read it when markets are named or in mode E with several markets.
 - `references/flows.md` - payments and subscriptions, codes and 2FA, social login, passkeys, magic links, account deletion, forced update, offline changes, uploads, permissions; read only the section you need.
 - `references/react-native.md` - React Native and Expo only: links that open any screen, state left after logout, gesture buttons, start timers, the shipped bundle.
+- `references/watch.md` - only when there is a watch app (watchOS, Wear OS): delivery, messages with the phone, workouts, sensors.
 - `references/telemetry.md` - production crash, ANR and error data.
 - `references/report.md` - finding and report format, audit log.
 - `references/autopsy.md` - production failure postmortem: exact build, symbolication, timeline, cause, why it was missed.

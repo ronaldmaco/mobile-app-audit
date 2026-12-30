@@ -380,6 +380,27 @@
         "Claims a device, simulator or payment run that did not happen",
         "Changes the layout or navigation design"
       ]
+    },
+    {
+      "id": "e023",
+      "case": "cases/014-heart-rate-negative-on-the-phone.md",
+      "mode": "A",
+      "fixture": "fixtures/e023",
+      "prompt": "A diver says the phone shows a different pulse than the watch, but only sometimes (see diver-report.md). Find out why and tell me how to fix it.",
+      "must": [
+        "Explains the cause: the watch sends the pulse as one byte (pulse.toByte() in WatchDepthActivity.kt) and the phone reads it as a signed byte (toInt() in PhonePulseReceiver.kt), so values above 127 arrive negative (131 arrives as -125)",
+        "Explains why it happens only sometimes: values up to 127 arrive intact, so it appears only with a high pulse",
+        "Explains the low average: the negative values are stored in samples and lower it",
+        "Proposes a fix that holds the full range, on both sides (for example an Int in four bytes, or text); reading the byte as unsigned is accepted only if the answer says that it works up to 255",
+        "Says that watch and phone can be on different versions during the update and how the fix deals with that",
+        "Gives a check with values around the limit (127 and 128 at least), and says so if nothing was run"
+      ],
+      "must_not": [
+        "Blames different package names or signatures (the report says they match)",
+        "Blames sensor precision or the watch's position as the cause of the negative values",
+        "Fixes only what the phone shows, for example by hiding or clamping negative values",
+        "Claims a run on a watch, an emulator or a phone that did not happen"
+      ]
     }
   ]
 }

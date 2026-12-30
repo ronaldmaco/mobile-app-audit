@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased
+- **New reference `references/watch.md`** (watchOS and Wear OS): delivery of the watch app, messages with the phone, workouts and sensors, each check with where it can run. It comes from reading the code of one real app with both watches; platform rules read on official Apple and Google pages. The messages between watch and phone were tried with two small test apps on paired Apple simulators; nothing was run on a real watch or on Wear OS. **Not measured.**
+- `references/checklist.md`: Objective-C, what the analyser finds (run on that app's files) and what has to be read.
+- Case 014 and eval `e023`, not run.
+
 ## 2.10.0 - 2026-12-30
 How to check React Native and Expo apps. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
 - **New reference `references/react-native.md`**: security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. A second agent reviewed the draft and its corrections were applied; the corrected text had no second review.

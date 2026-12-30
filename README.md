@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.9.0-0f766e" alt="Version 2.9.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.10.0-0f766e" alt="Version 2.10.0"></a>
   <a href="#compatibility"><img src="https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-475569" alt="Platforms: iOS, Android, Flutter, React Native"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="MIT license"></a>
   <a href="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml"><img src="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml/badge.svg" alt="Anonymisation check"></a>
@@ -141,7 +141,7 @@ Claude Code with Opus 5.5 is the only agent measured. In short: it loads for rea
 | [Next to other mobile QA skills](evals/results/2.6.2/claude-code/summary.md) and no skill, 3 tasks (2.6.2) | Passed every run with the skill and without any | 3 runs each. No measurable advantage |
 | [Evals from our own cases](evals/README.md#results) (2.2 to 2.8) | With: 8/8, 5/5, 4/4, 2/3, 3/3. Without: 5/8, 5/5, 2/4, 0/3, 0/3 | They favour the skill. Most are 1 run each |
 
-The rules added in 2.8.1 and the flow checks added in 2.9 are not measured yet. What each result means, with its limits: [evals/README.md](evals/README.md#what-the-results-show). If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
+The rules added in 2.8.1, the flow checks added in 2.9 and the React Native checks added in 2.10 are not measured yet. What each result means, with its limits: [evals/README.md](evals/README.md#what-the-results-show). If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
 
 ## Real cases
 
@@ -169,15 +169,16 @@ The core method comes from real audits on iOS and Android. Each case is **anonym
 |---|---|
 | Native iOS (Swift, UIKit) | ✅ Used in real audits |
 | Native Android (Kotlin, legacy Java, XML views) | ✅ Used in real audits (cases 008-012) |
-| Flutter, React Native / Expo | ✔️ Covered by the checklist; real bug reports from open-source Flutter and React Native apps used in the [2.7.1](evals/results/2.7.1/claude-code/regression-run1.md) and [2.7.2](evals/results/2.7.2/claude-code/activation.md) tests, no real audit yet |
-| Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned for 2.10 |
+| React Native / Expo | ✔️ Own reference (2.10), from one real iOS app: code and some simulator checks; Android not tried |
+| Flutter | ✔️ Covered by the checklist, no real audit yet; like React Native, tested with real bug reports from open-source apps in the [2.7.1](evals/results/2.7.1/claude-code/regression-run1.md) and [2.7.2](evals/results/2.7.2/claude-code/activation.md) tests |
+| Objective-C, KMP, MAUI, Ionic, wearables, BLE | 🧭 Planned, no version yet |
 
 The skill follows the open [Agent Skills](https://agentskills.io) format. It only needs file reading and a shell; device tools are optional.
 
 ## Roadmap
 
-- [ ] **2.10 More stacks:** Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, CocoaPods/SPM, watchOS/Wear OS, Bluetooth; harder Android evals
 - [ ] **2.11 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin
+- [ ] **More stacks:** Objective-C, CocoaPods/SPM, watchOS/Wear OS, Bluetooth, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor; harder Android evals
 - [ ] A Maestro flow for every verified bug, so the scenario runs in CI
 - [ ] Spec conformance, data correctness (calculations, time zones, sync), architecture review
 

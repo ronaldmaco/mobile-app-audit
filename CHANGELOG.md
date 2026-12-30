@@ -2,10 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## Unreleased
-- **New reference `references/react-native.md`** (React Native and Expo): security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. **Not measured.** Run on that app: the bundle search and, on an iOS simulator, the checks for links, missing route parameters and the start timer; each found a problem (the start timer only with a forced 1 s delay). The performance checks were not run.
+## 2.10.0 - 2026-12-30
+How to check React Native and Expo apps. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
+- **New reference `references/react-native.md`**: security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. A second agent reviewed the draft and its corrections were applied; the corrected text had no second review.
+- **What was run on that app:** the search for test keys in the bundle and, on an iOS simulator, the checks for links, missing route parameters, the start timer and the fixed wait at launch. Each found a problem (the start timer only with a forced 1 s delay). The fixed wait was measured with 5 cold starts with it and 5 without: it kept a ready first screen hidden for almost its whole length. The other checks were not run on a device or measured.
 - `references/flows.md`: a payment followed by a second step that fails, and amounts in cents. `references/security.md`: the iOS log command now includes the `info` level, where React Native writes `console.log`.
 - Case 013 and eval `e022`, not run.
+- The other stacks planned for 2.10 (Objective-C, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor, wearables, Bluetooth) and the harder Android evals are not in this version; they stay on the roadmap without a version number.
 
 ## 2.9.0 - 2026-12-29
 How to check the flows that cost the user money, access or data. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured.**

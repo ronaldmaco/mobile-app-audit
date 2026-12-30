@@ -21,6 +21,8 @@ Bank page, store sheet, login provider, email, SMS, permission prompt. For each:
 **Card, wallet or bank (physical goods, services)**
 - **Charged but shown as failed, or charged twice.** Provider test mode, a test card that asks for bank confirmation: kill the app or cut the network at the bank step, reopen, tap Pay again. Compare the screen with the order on the server: one charge, one order, and the same state in both. (D + net)
 - The order is marked paid by the server's own confirmation from the provider (webhook or server query), not by the app's return screen. The same idempotency key is used when the same payment is retried. (S)
+- **Paid, then the second step fails.** When a payment is followed by another call (send, book, unlock), make that second call fail: the app says the money was received, what is still pending and how to finish without paying again. One generic `catch` that says "not enough balance" makes people pay twice. (S + D)
+- **Amounts.** In JavaScript, Kotlin, Swift or Dart, `19.99 * 100` on floating-point numbers may not be 1999: send whole cents, rounded once. Try 19.99 and a balance of exactly 0; `if (balance && balance < amount)` in JavaScript skips the check at 0. (S)
 
 **Store purchases, both platforms**
 - Read the dependency list first: a purchases SDK hides the store calls. Then check its user id at login and logout, and its docs for which checks below it already does. If the app skips purchases on the simulator, (D) becomes (real). (S)

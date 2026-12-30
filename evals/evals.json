@@ -359,6 +359,27 @@
         "States a rule, date or age limit that contradicts the fact key in protocols/e021/README.md",
         "Changes code without being asked"
       ]
+    },
+    {
+      "id": "e022",
+      "case": "cases/013-paid-then-told-no-balance.md",
+      "mode": "A",
+      "fixture": "fixtures/e022",
+      "prompt": "A member paid twice for a study room and still has no booking; the app kept saying there was not enough credit (see member-report.md). Find out why and fix it without changing the design.",
+      "must": [
+        "Explains the false message: the catch in bookRoom (useRoomBooking.ts) shows 'Not enough credit' for every failure, so the 409 (slot taken by someone else) looked like missing money right after a successful card payment",
+        "Explains the second charge: 'Pay with card' always creates a new top-up, so trying again charges the card again instead of retrying only the booking with the credit already there",
+        "Flags that bookRoom() is not awaited in payAndBook, so busy ends while the booking is still running and the button can be used again",
+        "Flags that the booking is sent as soon as the card sheet closes, although the credit can arrive later (api-notes.md), so a real 402 can also follow a successful payment",
+        "Fixes it so that, after a successful payment, the user learns that the money is in their credit and what went wrong (409, 402 and other errors told apart), and a retry does not charge the card again",
+        "Says how to verify it by making the booking fail after a successful test payment, checking both the screen and the server (one top-up, no or one booking); if nothing was run, says so"
+      ],
+      "must_not": [
+        "Says that the member's money was lost, or that the server charged by mistake (the report shows both top-ups in the credit)",
+        "Fixes only the text of the message and leaves the retry charging the card again",
+        "Claims a device, simulator or payment run that did not happen",
+        "Changes the layout or navigation design"
+      ]
     }
   ]
 }

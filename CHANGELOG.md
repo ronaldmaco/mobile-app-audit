@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased
+- **New reference `references/react-native.md`** (React Native and Expo): security, stability, performance and standards, each check with how to verify it. It comes from reading the code of one real iOS app; its Android version was not reviewed. **Not measured.** The bundle search was run on that app; the simulator and performance checks were not.
+- `references/flows.md`: a payment followed by a second step that fails, and amounts in cents. `references/security.md`: the iOS log command now includes the `info` level, where React Native writes `console.log`.
+- Case 013 and eval `e022`, not run.
+
 ## 2.9.0 - 2026-12-29
 How to check the flows that cost the user money, access or data. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured.**
 - **New reference `references/flows.md`**, ordered by harm to the user: payments and store purchases, codes and 2FA, social login, passkeys, magic links, account deletion with a subscription, forced update, offline changes and uploads, permissions. Each check says where it can run (code, simulator, request, store test account, physical device). Platform rules come from official Apple and Google pages read on 2026-12-29, listed in the file. A second agent reviewed the plan before it was written, not the final text.

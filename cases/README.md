@@ -16,6 +16,7 @@ The core method and the patterns come from real audits on iOS and Android. The s
 | [010](010-errors-without-body-and-cache-as-success.md) | Offline errors vanish; failed writes "succeed" from cache | Transport errors and cache fallbacks |
 | [011](011-random-getter.md) | The card opens a different item than it shows | Non-deterministic getters, empty `random()` |
 | [012](012-shared-enum-mutated.md) | Analytics context leaks between screens | Mutable shared constants |
+| [013](013-paid-then-told-no-balance.md) | The card is charged, then "not enough balance" | A payment followed by a second step that fails |
 
 The cases are also an **[eval set](../evals/)**: each one has a prompt, a small fixture, and a list of what the answer must and must not do, so every release can be measured. Run it with and without the skill to see what the skill adds.
 

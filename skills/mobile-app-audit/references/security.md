@@ -62,7 +62,7 @@ Check the artifact that ships, not only the source.
 - Search for the test account's email or token: `grep -rl '<test email>' <container>` (iOS); `adb shell run-as <pkg> grep -rl '<test email>' .` (Android). After logout, nothing per-user should remain.
 - Tokens only in Keychain/Keystore (or an encrypted store using them), never in plain preferences or files.
 - iOS Keychain items survive uninstall: does the app clear them on the first launch after a reinstall? Read the launch code.
-- Logs: `adb logcat | grep -iE 'token|password|bearer|authorization'` during login; `xcrun simctl spawn booted log stream --predicate 'process == "<App>"' | grep -iE 'token|password|bearer'`.
+- Logs: `adb logcat | grep -iE 'token|password|bearer|authorization'` during login; `xcrun simctl spawn booted log stream --level info --predicate 'process == "<App>"' | grep -iE 'token|password|bearer'`.
 - App switcher snapshot and screenshots on sensitive screens: Android `FLAG_SECURE`; iOS hide content when the app resigns active.
 
 ## 9. Deep links - D

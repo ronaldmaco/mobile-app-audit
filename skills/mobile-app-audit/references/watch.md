@@ -1,6 +1,6 @@
 # Watch apps: watchOS and Wear OS
 
-Read it when the project has a watch app or the phone app talks to one. **S** code or package, **D** paired simulators or emulators, **R** real watch. Mark what needs **R** and was not tried as not verified.
+**S** code or package, **D** paired simulators or emulators, **R** real watch. Mark what needs **R** and was not tried as not verified.
 
 ## Both platforms
 - **The watch app reaches the user.** Look in the store build, not only at a target that compiles. iOS: `<App>.app/Watch/` contains the watch app; in the project, the phone target (a stub in watch-only apps) embeds it. Wear OS: it has its own upload; ask for the Play Console release. (S)
@@ -13,11 +13,11 @@ Read it when the project has a watch app or the phone app talks to one. **S** co
 ## watchOS
 - **The workout is saved:** after `endCollection`, call `finishWorkout`, or `discardWorkout` on purpose. Then look for it in Health. Nil without an error means a locked device, not a failure. (S + D)
 - **Recovery:** after a crash in a workout the system calls `handleActiveWorkoutRecovery`; the app calls `recoverActiveWorkoutSession` and sets the data source and delegates again. (S)
-- **Every message with a reply handler gets a reply.** Search `didReceiveMessage` with `replyHandler`: each path must call it; without a reply the sender may wait minutes for an error. (S + D)
+- **Every message with a reply handler gets a reply.** If `sendMessage` passes one, the receiver needs `didReceiveMessage` with `replyHandler`, called on each path; without a reply the sender may wait minutes. (S + D)
 - **Screens updated on the main thread:** `WCSessionDelegate` methods run on a background thread. (S)
 - **Changing watch:** in the iPhone app, `sessionDidDeactivate` calls `activate()`. (S)
 - **HealthKit units:** the unit in `doubleValue(for:)` must fit the type; a count unit on energy throws an exception. "Authorisation succeeded" does not mean that the user allowed it; a denied read looks like no data. Test it. (S + D)
-- **Complications:** a registered one shows data. ClockKit is deprecated since watchOS 10 (WidgetKit replaces it). (S + D)
+- **Complications:** a registered one shows data or a launch icon, not a blank. ClockKit is deprecated since watchOS 10; use WidgetKit. (S + D)
 
 ## Wear OS
 - **Same package name and signature** as the phone app if they exchange data; otherwise Google Play services does not deliver it. Compare `applicationId` in both modules and the signing of both release builds. (S)

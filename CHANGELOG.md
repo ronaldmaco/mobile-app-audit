@@ -2,10 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## Unreleased
-- **New reference `references/watch.md`** (watchOS and Wear OS): delivery of the watch app, messages with the phone, workouts and sensors, each check with where it can run. It comes from reading the code of one real app with both watches; platform rules read on official Apple and Google pages. The messages between watch and phone were tried with two small test apps on paired Apple simulators; nothing was run on a real watch or on Wear OS. **Not measured.**
-- `references/checklist.md`: Objective-C, what the analyser finds (run on that app's files) and what has to be read.
+## 2.11.0 - 2026-12-30
+How to check watch apps and Objective-C code. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
+- **New reference `references/watch.md`** (watchOS and Wear OS): delivery of the watch app, messages with the phone, workouts and sensors, each check with where it can run. It comes from reading the code of one real app with both watches; that app was not built or run. The main platform rules were read on official Apple and Google pages. A second agent reviewed the draft and a third one the corrected text; their corrections were applied, and the last ones had no further review.
+- **What was run:** two small test apps on paired iPhone and Apple Watch simulators, one try per situation. With a reply, it arrived, after about 32 seconds. With no reply from the watch, the phone got an error after about 5 minutes; with the watch app closed, at once. Reading energy with a count unit threw an exception (on macOS). The byte conversion of case 014 was run on its own. **Nothing was run on a real watch or on Wear OS.**
+- `references/checklist.md`: Objective-C, what the analyser finds and what has to be read. The analyser was run on six files of that app.
 - Case 014 and eval `e023`, not run.
+- "Wider cases", planned as 2.11, moves to 2.12. Bluetooth, Kotlin Multiplatform, .NET MAUI and Ionic/Capacitor stay on the roadmap without a version number.
 
 ## 2.10.0 - 2026-12-30
 How to check React Native and Expo apps. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.

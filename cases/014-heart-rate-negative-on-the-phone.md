@@ -10,7 +10,9 @@ None. Found while reading the watch code of a real app.
 ## What happened
 The watch sent each sensor value to the phone as one byte, and the phone read that byte as a signed number. Values up to 127 arrive intact; 130 arrives as -126. For a pulse that is any hard effort. For a value that keeps growing, such as metres covered, it is almost every session, and above 255 the original value cannot be recovered.
 
-Every test with a person at rest passes. The watch screen is right, so the watch looks fine.
+A test with a person at rest would pass. The watch screen is right, so the watch looks fine.
+
+Not seen on a device. In that app the package names of the watch and phone apps also differed, so by Google's rules the messages would not be delivered at all; the negative value would show only once that is fixed.
 
 ## How to prove it
 - Code: find where the value becomes bytes and where it is read back; compare the range of the type with the range of the value.

@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.11.0 (2026-12-30): references/watch.md, Objective-C in checklist.md; description unchanged. Not measured; from
+  the code of one real app, plus a message test on paired Apple simulators.
 - v2.10.0 (2026-12-30): references/react-native.md; description unchanged. Not measured; from one real iOS app,
   code and some simulator checks.
 - v2.9.0 (2026-12-29): references/flows.md (payments, login, forced update, offline, permissions); description

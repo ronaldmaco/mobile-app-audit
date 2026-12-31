@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.12.0"
+  version: "2.12.1"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,7 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.12.1 (2026-12-31): future-risk.md, what osv-scanner and `pod outdated` do not see; description unchanged. Not measured.
 - v2.12.0 (2026-12-30): app lock, upload queue, error mapping, repeated queries, second call that fails; description
   unchanged. Not measured; from the later fixes of one open-source app, tried by reading the code of another.
 - v2.11.0 (2026-12-30): references/watch.md, Objective-C in checklist.md; description unchanged. Not measured; from

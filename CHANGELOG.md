@@ -2,11 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## Unreleased
-Two dependency checks in `references/future-risk.md` that could give false reassurance. **Not measured:** no eval was run.
-- **`osv-scanner`:** by its own list of supported files (read 2026-12-31), it does not read the iOS lockfiles, and it reads Gradle only through a lockfile or `verification-metadata.xml`. The skill now asks the agent to say which files were scanned. The scanner itself was not run.
+## 2.12.1 - 2026-12-31
+Corrects two dependency checks in `references/future-risk.md` that could give false reassurance. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **Not measured:** no eval was run.
+- **`osv-scanner`:** by default it does not read `Podfile.lock`, reads `Package.resolved` only from v2.4.0, and reads Gradle only through a lockfile or `gradle/verification-metadata.xml` (its source and changelog, read 2026-12-31; its supported-files page does not list `Package.resolved`). The skill now asks the agent to say which files were scanned. The scanner itself was not run.
 - **`pod outdated`:** it only knows the registries the project uses, and the public CocoaPods one became read-only in December 2026, with a few emergency updates still let in that week (CocoaPods blog, 2026-12-04). In a test lockfile it reported no updates although one library had a newer tag in its own repository. In the lockfiles of two real apps we found no missed security fix.
-- A second agent reviewed the proposal; the Gradle part was added after that review.
+- A second agent reviewed the proposal. A later review found that the first text was wrong about `Package.resolved`, and checked the Gradle part against the source; the text was corrected before the release, with no further review.
 
 ## 2.12.0 - 2026-12-30
 What the skill's text was missing, seen through faults that another team had already fixed. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.

@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.12.1"
+  version: "2.12.2"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,7 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.12.2 (2026-12-31): 1a, tools change; description unchanged. Not measured.
 - v2.12.1 (2026-12-31): future-risk.md, what osv-scanner and `pod outdated` do not see; description unchanged. Not measured.
 - v2.12.0 (2026-12-30): app lock, upload queue, error mapping, repeated queries, second call that fails; description
   unchanged. Not measured; from the later fixes of one open-source app, tried by reading the code of another.
@@ -78,6 +79,8 @@ References (read only the one you need, when you need it):
 
 Works in any agent that reads `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode...). It needs only file reading and a shell. Device tools (mobile-mcp or an agent's own simulator tool), a browser and sub-agents are optional; `references/device-testing.md` maps each need to the shell and to those tools. Tool names differ between agents: pick tools by what they do.
 
+**Tools change:** a command, option or tool limit written here may be out of date. Only when a conclusion rests on one, check the installed version or its `--help`. If they disagree with this text, follow the tool for how it works and say so. This never replaces a check: a clean result covers only what the tool says it read.
+
 **Work folder:** keep evidence, oracle scripts, sweep data and builds in the agent's scratch or temp folder, outside the app repo, unless the user asks otherwise.
 
 ## 1b. Token economy (always)
@@ -90,7 +93,6 @@ Works in any agent that reads `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI
 - Videos: key frames only (2.1).
 - Stop exploring when the cause is proven; spend the saved effort on the impact map.
 - If the agent can run sub-agents or background tasks, delegate wide "where is X used" sweeps to one and keep only its conclusion.
-- Load a reference file only when its section is needed; never all of them up front.
 
 ## 2. Bug verification loop
 

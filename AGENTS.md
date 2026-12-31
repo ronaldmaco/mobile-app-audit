@@ -8,7 +8,7 @@ If `.private/ESTADO.md` exists, read it before anything else: it holds the curre
 ## Layout
 - `skills/mobile-app-audit/SKILL.md`: the core, kept short. Details go in `references/`, loaded on demand.
 - `cases/`: anonymised real cases. `evals/`: prompts, fixtures and must / must_not criteria built from them. `examples/`: a full report.
-- `scripts/check-anonymised.sh`: anonymisation check. `scripts/install.sh`: installer for any agent.
+- `scripts/check-anonymised.sh`: anonymisation check. `scripts/check-versions.sh`: JSON and version check. `scripts/install.sh`: installer for any agent.
 
 ## Rules
 1. **Anonymise everything.** Cases come from private apps. No real app, client, class, field, endpoint, string, exact number or vendor name, in files or in commit messages. Follow [CONTRIBUTING.md](CONTRIBUTING.md#anonymise-everything). Run `scripts/check-anonymised.sh` before every commit; enable the hooks once with `git config core.hooksPath .githooks`.
@@ -16,7 +16,7 @@ If `.private/ESTADO.md` exists, read it before anything else: it holds the curre
 3. **Keep the core short.** New detail goes in a reference file; `SKILL.md` only points to it.
 4. **Every check says how to verify it** (a command, tool or code path), not only what to look for.
 5. **New case = new eval.** Add `cases/NNN-*.md` and an entry in `evals/evals.json` with a minimal fixture written from scratch.
-6. **Release:** update `CHANGELOG.md`; bump the version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `metadata.version` in `SKILL.md`; update the README (version badge, results, roadmap), move the finished version to `docs/ROADMAP.md`, and update the compatibility table in `docs/INSTALL.md`; validate JSON with `python3 -m json.tool`.
+6. **Release:** update `CHANGELOG.md` (move the `## Unreleased` lines into the new version); bump the version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `metadata.version` in `SKILL.md`; update the README (version badge, results, roadmap), move the finished version to `docs/ROADMAP.md`, and update the compatibility table in `docs/INSTALL.md`; run `scripts/check-versions.sh` (it does not check `docs/INSTALL.md` or `docs/ROADMAP.md`); reopen the sources of the rules whose date has passed or is near (`references/markets.md`, `references/store.md`).
 7. **Honest claims.** Every number in a public text (README, CHANGELOG, results, badges, the skill description, posts) comes from a raw result file and states its runs, model and limits. Publish losses and ceilings too. Mark anything not verified as not verified. A store or security rule goes in only with its official source and a way to verify it. If a sentence says more than the data, rewrite it, even if the maintainer wrote it. Show this through our own evidence; never call other projects dishonest.
 8. Do not push. The maintainer reviews and pushes.
 9. **Evals measure what users get.** Learned the hard way twice (the 2.4.1 e014 pilots and the 2.7 regression round, where the skill rarely loaded, so the runs measured the model without it):

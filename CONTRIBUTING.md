@@ -19,9 +19,9 @@ Cases come from real apps, often private or under NDA. Nothing in this repo, inc
 
 ## Pull requests
 1. One change per PR (a new check, a fix, a new stack note).
-2. Keep it stack-agnostic; stack specifics go in the "Stack notes" section.
+2. Keep it stack-agnostic; stack specifics go in "Stack notes" in `references/checklist.md`, or in the stack's own reference file if it has one.
 3. Every new check must say how to verify it (command, tool or code path), not only what to look for.
-4. Update `CHANGELOG.md` and bump the version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `metadata.version` in `SKILL.md`.
+4. Add a line under `## Unreleased` in `CHANGELOG.md` (create the heading if it is not there). Do not change the version: the maintainer does it at each release, so that open PRs do not compete for the same number.
 5. A change to the skill's `description` is measured with [`evals/protocols/activation/`](evals/protocols/activation/README.md) before it ships: real reports, not prompts written for the change.
 
 The maintainer decides what is merged, to keep the skill consistent.

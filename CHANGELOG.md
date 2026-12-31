@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## 2.12.2 - 2026-12-31
+Asks the agent to check tools that may have changed, and makes contributing simpler. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **Not measured:** no eval was run, so we do not know whether the new line changes what an agent does. It reaches only those who install or update.
+- **`SKILL.md`, "Tools change":** commands and limits written in the skill can be incomplete or go out of date. When a conclusion rests on one, the text asks the agent to check the installed tool and to follow it if they disagree; a clean result still covers only what the tool read. One line that repeated the advice on when to load references was removed.
+- **`scripts/check-versions.sh`,** also in CI: four JSON files are valid, and the version matches in the plugin files, `SKILL.md`, the README badge and this changelog. It does not check `docs/`.
+- `CONTRIBUTING.md`: a pull request no longer changes the version; the maintainer does it at each release.
+- `evals/README.md`: `e016` contains a rule that expires on 2026-12-31, so it cannot be run again as it is. Its files and recorded results are unchanged.
+- Roadmap reordered: audits of real apps come first and decide what is added or removed. "Harder Android evals" and "architecture review" are dropped, because no case asks for them.
+- The sources of the rules with dates were not reopened for this version; the pages in `references/markets.md` were read between 2026-11-23 and 2026-12-28.
+- A second agent reviewed the changes; its corrections were applied, with no further review.
+
 ## 2.12.1 - 2026-12-31
 Corrects two dependency checks in `references/future-risk.md` that could give false reassurance. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **Not measured:** no eval was run.
 - **`osv-scanner`:** by default it does not read `Podfile.lock`, reads `Package.resolved` only from v2.4.0, and reads Gradle only through a lockfile or `gradle/verification-metadata.xml` (its source and changelog, read 2026-12-31; its supported-files page does not list `Package.resolved`). The skill now asks the agent to say which files were scanned. The scanner itself was not run.

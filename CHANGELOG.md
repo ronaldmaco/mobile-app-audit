@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased
+Two dependency checks in `references/future-risk.md` that could give false reassurance. **Not measured:** no eval was run.
+- **`osv-scanner`:** by its own list of supported files (read 2026-12-31), it does not read the iOS lockfiles, and it reads Gradle only through a lockfile or `verification-metadata.xml`. The skill now asks the agent to say which files were scanned. The scanner itself was not run.
+- **`pod outdated`:** it only knows the registries the project uses, and the public CocoaPods one became read-only in December 2026, with a few emergency updates still let in that week (CocoaPods blog, 2026-12-04). In a test lockfile it reported no updates although one library had a newer tag in its own repository. In the lockfiles of two real apps we found no missed security fix.
+- A second agent reviewed the proposal; the Gradle part was added after that review.
+
 ## 2.12.0 - 2026-12-30
 What the skill's text was missing, seen through faults that another team had already fixed. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
 - **Checks taken from faults that others found.** We read the titles of a stretch of changes in one open-source app that the maintainer did not build, opened about a quarter of them, in four areas (for some, only the message and the list of files), and listed 57 faults that were in its code before their fix (49 surely, 8 probably). By our own reading, one reader, the skill had a clear rule for 8, part of one for 22 and none for 27. That compares the text with the faults; it does not say what an agent would find. Most of the rest got no rule, because they were specific to that app or seen only once.

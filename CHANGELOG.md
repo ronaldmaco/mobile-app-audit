@@ -2,11 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## Unreleased
-- **Checks taken from faults that others found.** We read the titles of a stretch of changes in one open-source app that the maintainer did not build, opened about a quarter of them, in four areas, and listed 57 faults that were in its code before their fix (49 surely, 8 probably). By our own reading, one reader, the skill had a clear rule for 8, part of one for 22 and none for 27. That compares the text with the faults; it does not say what an agent would find. Most of the rest got no rule, because they were specific to that app or seen only once.
+## 2.12.0 - 2026-12-30
+What the skill's text was missing, seen through faults that another team had already fixed. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
+- **Checks taken from faults that others found.** We read the titles of a stretch of changes in one open-source app that the maintainer did not build, opened about a quarter of them, in four areas (for some, only the message and the list of files), and listed 57 faults that were in its code before their fix (49 surely, 8 probably). By our own reading, one reader, the skill had a clear rule for 8, part of one for 22 and none for 27. That compares the text with the faults; it does not say what an agent would find. Most of the rest got no rule, because they were specific to that app or seen only once.
 - **New or changed:** app lock (`references/security.md`); one unreadable file in an upload queue, and waiting between retries (`references/flows.md`); errors that end in the generic message, a second call that fails, and repeated database queries (`references/checklist.md`). About 200 words.
-- **Tried by reading the code of a second open-source app:** the drafts led to likely faults and to false alarms, so the texts were changed and one rule was dropped. Some wording comes from that app. The final wording was not tried again, and nothing was run on a device. **Not measured.**
-- Case 015 and eval `e024`, not run. Roadmap: open-source apps are read under their public licence; nobody was asked for permission.
+- **Tried by reading the code of a second open-source app:** the drafts gave false alarms and had gaps, so the texts were changed and one rule was dropped. The wording was adjusted on that same app and not tried again, so this is not an independent test. Nothing was run on a device. **Not measured.**
+- A second agent reviewed the draft and a third one the corrected text; their corrections were applied, and the last ones had no further review.
+- Case 015 and eval `e024`, not run. It is the first case that does not come from an app of the maintainer: that app's team found the fault, not the skill.
+- Roadmap: "Wider cases" said that apps would be reviewed with the owner's permission. Open-source apps are read under their public licence; nobody was asked. A full audit of such an app was planned here and was not done; it stays on the roadmap without a version number.
 
 ## 2.11.0 - 2026-12-30
 How to check watch apps and Objective-C code. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.

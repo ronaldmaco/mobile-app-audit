@@ -88,7 +88,7 @@ ECB mode (also the Java default for `"AES"`), static or zero IVs, keys written i
 A missing crypto tie is a finding only when biometrics protect a secret or a server action. A lock that can be skipped always is.
 - Android `BiometricPrompt.authenticate(promptInfo)` without a `CryptoObject` is a UI gate only.
 - iOS `LAContext.evaluatePolicy` alone is a UI gate; a Keychain item with `SecAccessControlCreateWithFlags` and a biometry flag ties the secret to the biometric check.
-- **App lock (PIN, or biometrics that only open the app):** read what sets and clears the lock. While locked, opening the app from a notification, share or link still asks. Every screen that checks the PIN shares one stored count and wait; changing the clock does not shorten it. An unreadable secret keeps it locked. A grace period is fine.
+- **App lock (PIN, or biometrics that only open the app):** read what sets and clears the lock. While locked, opening the app from a notification, share or link still asks. Every screen that checks the PIN shares one stored count and limit; changing the clock does not shorten a wait. An unreadable secret keeps it locked. A grace period is fine.
 
 ## 14. Dependencies and over-the-air updates - S
 - Known vulnerabilities: `osv-scanner scan source -r .` (see `references/future-risk.md`).

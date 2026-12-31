@@ -60,7 +60,7 @@ Codes, 2FA, social login, passkeys, magic links: also `references/flows.md` sect
 ## Screens with actions (forms, pickers, toggles, likes, purchases)
 - Loading shown, repeat taps disabled, waits for the server, then closes/updates.
 - On failure: friendly message, input kept, retry possible, optimistic UI reverted.
-- Several calls in a row: make the second fail. The app undoes or reports the first; retrying works.
+- Several writes in a row: make the second fail. Visible changes are undone or reported; retrying works.
 - Validation matches the server.
 - Toggles/likes match server state after restart and on other screens.
 - Purchases: receipt validation, restore, pending/deferred states, entitlement refresh (how to check each payment: `references/flows.md` section 1).

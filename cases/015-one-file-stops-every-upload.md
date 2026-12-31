@@ -17,12 +17,12 @@ The queue checked that each file existed, then read it and sent it. For one file
 ## How to prove it
 - Code: find the `try` around the queue. If it is outside the loop, one failure ends the run. Then see what the next run starts with.
 - Test with a fake store: three items, reading the first one throws. The other two must be sent, and the first must end in a state that the user can see.
-- The same test with no network: nothing is marked as failed for good, and all three wait.
+- Three readable items with no network: nothing is marked as failed for good, and all three wait.
 
 ## Fix
 This is our proposal; the team's own fix covered one cause.
 
-Catch per item and tell the causes apart. A file that cannot be read gets its own state, with a text for the user, and the queue goes on. No network, a signed-out user, or a server that asks to slow down stops the run and keeps every item. Moving the `catch` inside the loop without this turns one stuck file into many failed requests.
+Catch per item and tell the causes apart. A file that cannot be read gets its own state, with a text for the user, and the queue goes on. No network, a signed-out user, or a server that asks to slow down stops the run and keeps every item. Moving the `catch` inside the loop without this turns one lost connection into a failed request for every file.
 
 ## Skill coverage
 | Gap | Added in 2.12 |

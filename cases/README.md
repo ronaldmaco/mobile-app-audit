@@ -1,6 +1,6 @@
 # Real cases
 
-The core method and the patterns come from real audits on iOS and Android. The security, store and future-risk references added in 2.6 come from official documentation and OWASP MASVS instead, and say so. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept.
+The core method and the patterns come from real audits on iOS and Android. Case 015 is the exception: it comes from an open-source app whose team found the fault. The security, store and future-risk references added in 2.6 come from official documentation and OWASP MASVS instead, and say so. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept.
 
 | # | Case | What it taught the skill |
 |---|---|---|

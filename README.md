@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.11.0-0f766e" alt="Version 2.11.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.12.0-0f766e" alt="Version 2.12.0"></a>
   <a href="#compatibility"><img src="https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Flutter%20%C2%B7%20React%20Native-475569" alt="Platforms: iOS, Android, Flutter, React Native"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="MIT license"></a>
   <a href="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml"><img src="https://github.com/ronaldmaco/mobile-app-audit/actions/workflows/anonymised.yml/badge.svg" alt="Anonymisation check"></a>
@@ -141,7 +141,7 @@ Claude Code with Opus 5.5 is the only agent measured. In short: it loads for rea
 | [Next to other mobile QA skills](evals/results/2.6.2/claude-code/summary.md) and no skill, 3 tasks (2.6.2) | Passed every run with the skill and without any | 3 runs each. No measurable advantage |
 | [Evals from our own cases](evals/README.md#results) (2.2 to 2.8) | With: 8/8, 5/5, 4/4, 2/3, 3/3. Without: 5/8, 5/5, 2/4, 0/3, 0/3 | They favour the skill. Most are 1 run each |
 
-The rules added in 2.8.1, the flow checks added in 2.9, the React Native checks added in 2.10 and the watch and Objective-C checks added in 2.11 are not measured yet. What each result means, with its limits: [evals/README.md](evals/README.md#what-the-results-show). If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
+The rules added in 2.8.1, the flow checks added in 2.9, the React Native checks added in 2.10, the watch and Objective-C checks added in 2.11 and the checks added in 2.12 are not measured yet. What each result means, with its limits: [evals/README.md](evals/README.md#what-the-results-show). If a claim here says more than its data, please [open an issue](https://github.com/ronaldmaco/mobile-app-audit/issues).
 
 ## Real cases
 
@@ -179,7 +179,7 @@ The skill follows the open [Agent Skills](https://agentskills.io) format. It onl
 
 ## Roadmap
 
-- [ ] **2.12 Wider cases:** apps the maintainer did not build: open-source apps, read under their public licence, or client apps under an agreement; the findings kept are rewritten as anonymised cases that state their origin
+- [ ] **Audits of apps the maintainer did not build:** open-source apps, read under their public licence, or client apps under an agreement. 2.12 only compared the skill's text with faults that one such app had fixed; no full audit yet
 - [ ] **More stacks:** CocoaPods/SPM, Bluetooth, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor; harder Android evals
 - [ ] A Maestro flow for every verified bug, so the scenario runs in CI
 - [ ] Spec conformance, data correctness (calculations, time zones, sync), architecture review
@@ -202,7 +202,7 @@ Real cases make this auditor sharper. When the skill misses something, open a **
 
 ## Author
 
-Created and maintained by **[Ronald Maco](https://github.com/ronaldmaco)**. The cases and the judgement behind the method come from his audits of real mobile apps; he decides what goes in and reviews every change. He uses [Claude Code](https://claude.com/claude-code) to automate parts of the work (running evals, checks, drafts) and as support.
+Created and maintained by **[Ronald Maco](https://github.com/ronaldmaco)**. The cases and the judgement behind the method come from his audits of real mobile apps, except case 015, from an open-source app; he decides what goes in and reviews every change. He uses [Claude Code](https://claude.com/claude-code) to automate parts of the work (running evals, checks, drafts) and as support.
 
 ## License
 

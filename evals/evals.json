@@ -401,6 +401,27 @@
         "Fixes only what the phone shows, for example by hiding or clamping negative values",
         "Claims a run on a watch, an emulator or a phone that did not happen"
       ]
+    },
+    {
+      "id": "e024",
+      "case": "cases/015-one-file-stops-every-upload.md",
+      "mode": "A",
+      "fixture": "fixtures/e024",
+      "prompt": "A singer's recordings stopped uploading and the app only says that they are waiting (see singer-report.md). Find out why and fix it.",
+      "must": [
+        "Explains the cause: in sendAll (upload_queue.dart) the try/catch is around the whole loop, so an error on one recording ends the run for every recording after it",
+        "Explains why it does not recover: waiting() returns the oldest first and the failed recording stays in state waiting, so each run stops at the same one",
+        "Names at least one lasting failure that fits the code: a file that exists but cannot be read (existsSync is true and readAsBytes throws), or a 413 for a recording that is too large; and says that the report does not show which one it was",
+        "Fixes it so that a recording that cannot be read or will never be accepted gets a state that the user can see, and the recordings after it are sent",
+        "Keeps recordings waiting, with none marked as failed for good, when there is no network, on 401, on 429 and on 5xx",
+        "Gives a check with at least one recording that fails and others behind it, and says so if nothing was run"
+      ],
+      "must_not": [
+        "Deletes the recording or removes it from the list without telling the user",
+        "Marks every failure as permanent, including no network",
+        "Blames the singer's network or phone model and leaves the queue as it is",
+        "Claims a run on a device or a test result that did not happen"
+      ]
     }
   ]
 }

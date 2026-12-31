@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased
+- **Checks taken from faults that others found.** We read the titles of a stretch of changes in one open-source app that the maintainer did not build, opened about a quarter of them, in four areas, and listed 57 faults that were in its code before their fix (49 surely, 8 probably). By our own reading, one reader, the skill had a clear rule for 8, part of one for 22 and none for 27. That compares the text with the faults; it does not say what an agent would find. Most of the rest got no rule, because they were specific to that app or seen only once.
+- **New or changed:** app lock (`references/security.md`); one unreadable file in an upload queue, and waiting between retries (`references/flows.md`); errors that end in the generic message, a second call that fails, and repeated database queries (`references/checklist.md`). About 200 words.
+- **Tried by reading the code of a second open-source app:** the drafts led to likely faults and to false alarms, so the texts were changed and one rule was dropped. Some wording comes from that app. The final wording was not tried again, and nothing was run on a device. **Not measured.**
+- Case 015 and eval `e024`, not run. Roadmap: open-source apps are read under their public licence; nobody was asked for permission.
+
 ## 2.11.0 - 2026-12-30
 How to check watch apps and Objective-C code. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **The new text is not measured:** no eval was run, so we do not know whether it improves an agent's answers.
 - **New reference `references/watch.md`** (watchOS and Wear OS): delivery of the watch app, messages with the phone, workouts and sensors, each check with where it can run. It comes from reading the code of one real app with both watches; that app was not built or run. The main platform rules were read on official Apple and Google pages. A second agent reviewed the draft and a third one the corrected text; their corrections were applied, and the last ones had no further review.

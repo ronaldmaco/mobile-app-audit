@@ -37,7 +37,7 @@ Codes, 2FA, social login, passkeys, magic links: also `references/flows.md` sect
 - In-app account deletion exists when sign up exists, waits for the server and confirms.
 
 ## Networking
-- Every request has a timeout; every failure reaches the UI (offline, timeout, 4xx, 5xx, HTML/non-JSON), including transport errors that have no response body.
+- Every request has a timeout; every failure reaches the UI (offline, timeout, 4xx, 5xx, HTML/non-JSON), including transport errors that have no response body. Read the default branch of each error mapping: causes the user can solve (disk full, missing permission, expired step) get their own message, and other failures are not shown as "no connection".
 - In-flight/loading flags are cleared on every outcome (success, failure, cancel); a new query supersedes the running one instead of being refused.
 - A cached copy may stand in for a failed **read** (marked stale, with the error); never for a write.
 - Caching: what is cached, keyed by what, when used. Writes and per-user reads never served stale as fresh.
@@ -60,6 +60,7 @@ Codes, 2FA, social login, passkeys, magic links: also `references/flows.md` sect
 ## Screens with actions (forms, pickers, toggles, likes, purchases)
 - Loading shown, repeat taps disabled, waits for the server, then closes/updates.
 - On failure: friendly message, input kept, retry possible, optimistic UI reverted.
+- Several calls in a row: make the second fail. The app undoes or reports the first; retrying works.
 - Validation matches the server.
 - Toggles/likes match server state after restart and on other screens.
 - Purchases: receipt validation, restore, pending/deferred states, entitlement refresh (how to check each payment: `references/flows.md` section 1).
@@ -105,6 +106,7 @@ Measure, do not estimate. Compare with a baseline you recorded (previous build o
 - **Launch:** Android `adb shell am start -S -W -n <pkg>/<activity>` (TotalTime), 5 runs, median. iOS: `xcrun xctrace record --template 'App Launch' --device <id> --launch -- <app path>`, or an XCTest with `XCTApplicationLaunchMetric`. The first launch after install is slower; judge normal relaunches.
 - **Jank:** Android `adb shell dumpsys gfxinfo <pkg> reset`, run the flow, then `adb shell dumpsys gfxinfo <pkg>` (Janky frames %). iOS: `xcrun xctrace record --template 'Time Profiler' --attach <App> --time-limit 30s`, look for main-thread work. Flutter: DevTools performance view on a profile build (`flutter run --profile`). agent-device: `perf frames`, `perf cpu profile`.
 - **Memory growth:** sample memory (`adb shell dumpsys meminfo <pkg>`; iOS Xcode memory gauge or `xcrun xctrace record --template 'Leaks'`; agent-device `perf memory sample`) before and after repeating one navigation 10 times. Steady growth is a finding; then find the unpaired resource statically: timers created vs invalidated, observers and listeners added vs removed, tasks, subscriptions and coroutines stored vs cancelled, `[weak self]` in long-lived closures. LeakCanary on Android debug builds names the leak.
+- **Repeated queries:** run `EXPLAIN QUERY PLAN` on queries that run once per item, in an empty database made from the app's schema. `SCAN` on a table that grows with user data is Suspected until timed.
 - **ANRs / watchdog kills** in production reports (`references/telemetry.md`).
 
 ## Accessibility

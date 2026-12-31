@@ -78,7 +78,7 @@ A gate that fails closed locks out every user at once.
 ## 4. Offline changes and uploads
 - **The queue survives.** Network off, make three changes, kill the app, network on, reopen: three changes on the server, once each. (D + net)
 - **The queue belongs to a user.** Queue as A, log out: the app warns or sends first. Log in as B: nothing of A's is sent with B's token. (S + net)
-- A 401 or a 5xx while sending keeps the item; a 4xx that will never pass is shown to the user, not retried forever or dropped in silence. (S)
+- A 401 or a 5xx while sending keeps the item; a 4xx that will never pass is shown to the user, not retried forever or dropped in silence. The same for a local file that cannot be read: it says why and the rest go on (WorkManager `failure()` also fails chained work). Quick retries wait longer each time; a 429 pauses the queue. (S)
 - **Upload cut in the middle:** it resumes or restarts, the server has one copy, and its size or hash matches the file. Try the largest file the app allows. (D + net)
 - iOS background uploads work only from a file, not from data in memory; if the user force-quits the app, the system cancels them. The app must notice on the next launch. (S; force-quit: real)
 

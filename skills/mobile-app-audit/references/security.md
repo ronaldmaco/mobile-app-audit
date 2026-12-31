@@ -84,10 +84,11 @@ Check the artifact that ships, not only the source.
 `grep -rnE 'Cipher.getInstance\("AES"\)|AES/ECB|kCCOptionECBMode|IvParameterSpec\(new byte|SecretKeySpec\("|MD5|SHA1|java.util.Random|Math.random' <src>`:
 ECB mode (also the Java default for `"AES"`), static or zero IVs, keys written in the code, MD5/SHA-1 for passwords, non-secure random for tokens. Prefer platform keystores and vetted libraries.
 
-## 13. Biometrics - S
-A finding only when biometrics protect a secret or a server action.
+## 13. Biometrics and app lock - S
+A missing crypto tie is a finding only when biometrics protect a secret or a server action. A lock that can be skipped always is.
 - Android `BiometricPrompt.authenticate(promptInfo)` without a `CryptoObject` is a UI gate only.
 - iOS `LAContext.evaluatePolicy` alone is a UI gate; a Keychain item with `SecAccessControlCreateWithFlags` and a biometry flag ties the secret to the biometric check.
+- **App lock (PIN, or biometrics that only open the app):** read what sets and clears the lock. While locked, opening the app from a notification, share or link still asks. Every screen that checks the PIN shares one stored count and wait; changing the clock does not shorten it. An unreadable secret keeps it locked. A grace period is fine.
 
 ## 14. Dependencies and over-the-air updates - S
 - Known vulnerabilities: `osv-scanner scan source -r .` (see `references/future-risk.md`).

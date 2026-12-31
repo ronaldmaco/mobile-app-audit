@@ -145,7 +145,7 @@ The rules added in 2.8.1, the flow checks added in 2.9, the React Native checks 
 
 ## Real cases
 
-The core method comes from real audits on iOS and Android. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept. Three of the 14:
+The core method comes from real audits on iOS and Android. Each case is **anonymised**: the domain, names and numbers are changed, and only the mechanism is kept. Three of the 15:
 
 | # | Case | What it taught the skill |
 |---|---|---|
@@ -179,7 +179,7 @@ The skill follows the open [Agent Skills](https://agentskills.io) format. It onl
 
 ## Roadmap
 
-- [ ] **2.12 Wider cases:** apps the maintainer did not build, reviewed with the owner's permission (open-source apps, or under a client agreement); each finding is rewritten as an anonymised case that states its origin
+- [ ] **2.12 Wider cases:** apps the maintainer did not build: open-source apps, read under their public licence, or client apps under an agreement; the findings kept are rewritten as anonymised cases that state their origin
 - [ ] **More stacks:** CocoaPods/SPM, Bluetooth, Kotlin Multiplatform, .NET MAUI, Ionic/Capacitor; harder Android evals
 - [ ] A Maestro flow for every verified bug, so the scenario runs in CI
 - [ ] Spec conformance, data correctness (calculations, time zones, sync), architecture review

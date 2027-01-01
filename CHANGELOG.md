@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## 2.12.3 - 2026-12-31
+What one full audit of a private React Native app showed, using the skill and reading only the code. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **Not measured:** no eval compares this text with the previous one, so we do not know whether an agent finds more with it.
+- **Where it comes from:** that audit missed faults that a list made before it, without the skill, already had. For some of them the skill's text was part of the reason: it explained accessibility and dark mode only with the app running. It was one run on one app, with no device and no run without the skill to compare.
+- **Accessibility when only the code is read** (`references/checklist.md`): which controls need a name, and what stays "not tested". The first wording was tried on samples of controls from four private apps (two native iOS, one native Android, one React Native). It missed real faults, so it was rewritten and tried on 45 other controls of three private apps: 24 true faults, 1 false alarm, 3 misses, by one reader, a model, from the code only. After that, one sentence and a mention of React Native touchables were added, and not tried again. No screen reader was used, and SwiftUI, Compose and Flutter were not tried.
+- **Dark mode when only the code is read** (`references/checklist.md`): the native setting first, then fixed colours. All the apps read but one allow only light mode, so the colour part was tried on one.
+- **Signing keys in git** (`references/security.md`, section 10): in the current files and in the history. The commands were tried on a test repository with keys deleted, renamed, on another branch and removed in a merge.
+- **16 KB pages on Android** (`references/store.md`): Google's page now gives a date: from 2027-02-01, updates without support cannot be released. It applies to 64-bit libraries only. New check in the source code; the default alignment was confirmed by compiling a small library with NDK 26, 27 and 29.
+- **`SKILL.md`:** a full audit now names `references/flows.md`, which that audit did not open. We do not link any missed fault to this.
+- Dated rules: the Google Play pages on 16 KB, target API level and the trader declaration, and Apple's upcoming requirements, were opened again on 2026-12-31. The text of California AB 1043 could not be opened; the skill still says to read the statute before citing it. The other sources were not reopened.
+- A second agent reviewed the whole version and found errors in the signing key and 16 KB texts; they were corrected, and the same agent checked the corrections by reading them.
+
 ## 2.12.2 - 2026-12-31
 Asks the agent to check tools that may have changed, and makes contributing simpler. The skill's description is unchanged, so the 2.7.2 loading results still describe it. **Not measured:** no eval was run, so we do not know whether the new line changes what an agent does. It reaches only those who install or update.
 - **`SKILL.md`, "Tools change":** commands and limits written in the skill can be incomplete or go out of date. When a conclusion rests on one, the text asks the agent to check the installed tool and to follow it if they disagree; a clean result still covers only what the tool read. One line that repeated the advice on when to load references was removed.

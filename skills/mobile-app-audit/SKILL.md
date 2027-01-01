@@ -4,7 +4,7 @@ description: "Use this skill first whenever someone reports a problem in a mobil
 license: MIT
 metadata:
   author: Ronald Maco
-  version: "2.12.2"
+  version: "2.12.3"
 ---
 
 # Mobile App Audit
@@ -14,6 +14,8 @@ Goal: every screen and flow does what the user expects under real conditions (sl
 <!--
 Maintainer notes
 - Author: Ronald Maco (https://github.com/ronaldmaco)
+- v2.12.3 (2026-12-31): accessibility and dark mode when only the code is read, signing keys in git, 16 KB date,
+  flows.md in mode D; description unchanged. Not measured; from one real audit, code only.
 - v2.12.2 (2026-12-31): 1a, tools change; description unchanged. Not measured.
 - v2.12.1 (2026-12-31): future-risk.md, what osv-scanner and `pod outdated` do not see; description unchanged. Not measured.
 - v2.12.0 (2026-12-30): app lock, upload queue, error mapping, repeated queries, second call that fails; description
@@ -41,7 +43,7 @@ Say which mode you use. Do not run a full audit when a targeted one answers the 
 | **A. Bug verification** | A user reported a bug, sent videos/screenshots, or a fix "did not work" | Section 2 (all of it) |
 | **B. Fix verification** | Someone says a bug is fixed | 2.3, 2.5 to 2.10 |
 | **C. Targeted audit** | One area (login, filters, payments, push...) | Inventory of that area + `references/checklist.md` for it (+ `references/flows.md` for the flows it lists) + 2.4 impact map per finding |
-| **D. Full audit** | Before a release, new codebase, "make sure the app has no bugs" | Everything, in order, including the first-time user sweep (`references/device-testing.md`) and mode G |
+| **D. Full audit** | Before a release, new codebase, "make sure the app has no bugs" | Everything, in order, including the first-time user sweep (`references/device-testing.md`), `references/flows.md` for the flows the app has, and mode G |
 | **E. Store readiness** | Before submission or after a rejection | `references/store.md` + backend checks from the review region |
 | **F. Autopsy** | Something already failed in production (crash, ANR, incident, broken release): how, when, why it was missed | `references/autopsy.md`, then 2.4 to 2.10 for the fix |
 | **G. Future risk** | "Will it still work next year?", before a big upgrade, yearly check | `references/future-risk.md` |

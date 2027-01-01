@@ -85,6 +85,7 @@ Codes, 2FA, social login, passkeys, magic links: also `references/flows.md` sect
 
 ## Layout and device variety
 - Small/large phones, tablets, rotation, dark mode, Dynamic Type, RTL if localized.
+- Dark mode, in code: read the shipped native setting and any that a library applies at start. If dark is allowed, look for a fixed opaque background under text that changes with the theme, or the reverse. Check what text with no colour set does: it can stay black (React Native on iOS).
 - Safe areas, keyboard covering inputs.
 - No layout on deprecated/no-op APIs.
 
@@ -113,6 +114,7 @@ Measure, do not estimate. Compare with a baseline you recorded (previous build o
 - **Labels and target size from the UI tree:** Android `adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml`; every node with `clickable="true"` needs a `text` or `content-desc`, and bounds of at least 48dp (px = dp x `adb shell wm density` / 160). iOS: Accessibility Inspector audit (Xcode, Open Developer Tool), or `try app.performAccessibilityAudit()` in an XCUITest; tappable elements need a label and 44pt. A device tool's element list works too.
 - **Contrast:** Accessibility Inspector audit (iOS), Accessibility Scanner app (Android); WCAG AA.
 - **Largest text:** rerun the main flows at the largest size (`xcrun simctl ui booted content_size accessibility-extra-extra-extra-large`; `adb shell settings put system font_scale 2.0`); clipped or overlapping text is a finding.
+- **Reading code only:** list the tappable controls and form fields, and open custom components first (the text may be inside). One that users see with no text of its own needs a name: only an icon, an empty button over other content, or a field or checkbox whose caption is a separate, unlinked text. It passes if the framework already takes a name from a title or hint. The name says what the control does. Custom controls, views with a tap gesture and React Native touchables included, expose their role, and their state if they have one. A tappable parent can hide the controls inside it from a screen reader; links inside a text must be reachable too. Target size, contrast and focus order stay "not tested".
 - Logical focus order (VoiceOver/TalkBack walk); no information by colour only; reduce motion respected.
 
 ## Localization
